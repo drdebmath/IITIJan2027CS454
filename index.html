@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CS 454/654: Distributed Algorithms for Agents and Robots | Spring 2027</title>
+  <title>CS 454/654: Distributed Algorithms for Robots and Agents | Spring 2027</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root { --bg:#fff; --card:#f8fafc; --text:#1e293b; --muted:#64748b; --accent:#0ea5e9; --accent-light:#e0f2fe; --border:#e2e8f0; }
@@ -15,6 +15,7 @@
     header { margin-bottom:32px; padding:32px 24px; background:linear-gradient(135deg,var(--accent-light) 0%,var(--card) 100%); border-radius:20px; border:1px solid var(--border); }
     h1 { font-size:2rem; line-height:1.25; margin-bottom:8px; }
     h2 { font-size:1.15rem; margin:28px 0 10px; }
+    h3 { font-size:1rem; margin:16px 0 6px; }
     .muted { color:var(--muted); }
     .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:20px; }
     .meta div { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; }
@@ -26,31 +27,88 @@
 <body>
   <div class="container">
     <header>
-      <h1>CS 454/654: Distributed Algorithms for Agents and Robots</h1>
+      <h1>CS 454/654: Distributed Algorithms for Robots and Agents</h1>
       <p class="muted">IIT Indore · Spring 2027 · Instructor: <a href="https://debasishpattanayak.com/">Debasish Pattanayak</a></p>
       <div class="meta">
         <div><b>First class</b>8 January 2027</div>
         <div><b>Codes</b>CS454 (UG), CS654 (PG)</div>
+        <div><b>L-T-P-Credits</b>2-1-0-3</div>
+        <div><b>Department</b>Computer Science and Engineering</div>
       </div>
     </header>
 
     <h2>About the course</h2>
     <p>How do many simple mobile agents and robots, each with only local information, solve a problem together?
-      The course covers distributed algorithms for mobile entities: dispersion, gathering, exploration,
-      black hole search, pattern formation, and fault tolerance under different schedulers.</p>
+      The course covers the algorithmic foundations of distributed computing by mobile agents and swarm robots.</p>
 
-    <h2>Schedule and materials</h2>
-    <p class="muted">The schedule, lectures and assessments will be posted here before the first class.</p>
+    <h2>Prerequisites</h2>
+    <p>Basic knowledge of discrete mathematics, and design and analysis of algorithms.</p>
 
-    <h2>Resources</h2>
+    <h2>Objectives</h2>
     <ul>
-      <li><a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters</a>: a living survey of problems on mobile agents, robots and particles.</li>
-      <li>Simulators: <a href="https://debasishpattanayak.com/LCMmodel/">LCM robots</a>,
-        <a href="https://debasishpattanayak.com/CCMModel/">CCM agents on graphs</a>,
-        <a href="https://debasishpattanayak.com/BlackHoleSearch/">black hole search</a>,
-        <a href="https://debasishpattanayak.com/SILBOT/">programmable matter</a>,
-        <a href="https://debasishpattanayak.com/MobileAutomata/">mobile automata</a>.</li>
+      <li>Introduce the algorithmic foundations of distributed computing by mobile agents and swarm robots.</li>
+      <li>Analyse the impact of synchrony, anonymity, visibility and faults on solvability.</li>
+      <li>Analyse pattern formation problems theoretically and with simulation.</li>
     </ul>
+
+    <h2>Outcomes</h2>
+    <p>After the course, students will be able to:</p>
+    <ul>
+      <li>model distributed problems in geometric and graph-based environments;</li>
+      <li>prove correctness and impossibility results of distributed algorithms;</li>
+      <li>design, simulate and analyse coordination algorithms for multi-robot systems.</li>
+    </ul>
+
+    <h2>Syllabus</h2>
+    <h3>Module 1: Models and fundamentals</h3>
+    <ul>
+      <li>Look-Compute-Move cycles; synchronous and asynchronous models.</li>
+      <li>Memory and visibility: oblivious and luminous robots.</li>
+      <li>Mobile agents on graphs; complexity and performance measures.</li>
+    </ul>
+    <h3>Module 2: Coordination algorithms</h3>
+    <ul>
+      <li>Rendezvous, gathering and leader election.</li>
+      <li>Symmetry breaking; impossibility results.</li>
+      <li>Communication and coordination under minimal assumptions.</li>
+    </ul>
+    <h3>Module 3: Pattern formation and fault tolerance</h3>
+    <ul>
+      <li>Arbitrary and symmetric pattern formation; the uniform circle problem.</li>
+      <li>Effects of limited visibility and robot lights.</li>
+      <li>Fault tolerance: crash and Byzantine models.</li>
+    </ul>
+    <h3>Module 4: Graph and advanced algorithms</h3>
+    <ul>
+      <li>Gathering and exploration on graphs; use of tokens or pebbles.</li>
+      <li>Search, evacuation and patrolling in dynamic networks.</li>
+      <li>Decontamination and programmable matter.</li>
+    </ul>
+
+    <h2>Schedule and grading</h2>
+    <p class="muted">The class schedule, lectures, assessments and grading scheme will be posted here before the first class.</p>
+
+    <h2>Textbooks</h2>
+    <ul>
+      <li><a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters</a>, a living survey of problems on mobile agents, robots and particles
+        (<a href="https://debasishpattanayak.com/mobility-matters/mobility-matters.pdf">PDF</a>). The main reference for the course.</li>
+      <li>Paola Flocchini, Giuseppe Prencipe, Nicola Santoro (eds.), <i>Distributed Computing by Mobile Entities: Current Research in Moving and Computing</i>, Springer, 2019. ISBN 978-3-030-11071-3.</li>
+      <li>David Peleg, <i>Distributed Computing: A Locality-Sensitive Approach</i>, SIAM, 2000. ISBN 978-0898714647.</li>
+    </ul>
+
+    <h2>Reference books</h2>
+    <ul>
+      <li>Paola Flocchini, Giuseppe Prencipe, Nicola Santoro, <i>Distributed Computing by Oblivious Mobile Robots</i>, Morgan &amp; Claypool, 2012. ISBN 978-1608456864.</li>
+      <li>Nancy A. Lynch, <i>Distributed Algorithms</i>, Morgan Kaufmann, 1996. ISBN 978-1558603486.</li>
+    </ul>
+
+    <h2>Simulators</h2>
+    <p>Interactive simulators used in the course:
+      <a href="https://debasishpattanayak.com/LCMmodel/">LCM robots</a>,
+      <a href="https://debasishpattanayak.com/CCMModel/">CCM agents on graphs</a>,
+      <a href="https://debasishpattanayak.com/BlackHoleSearch/">black hole search</a>,
+      <a href="https://debasishpattanayak.com/SILBOT/">programmable matter</a>,
+      <a href="https://debasishpattanayak.com/MobileAutomata/">mobile automata</a>.</p>
   </div>
 </body>
 </html>

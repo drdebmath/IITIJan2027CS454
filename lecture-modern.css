@@ -1,0 +1,471 @@
+/* Lecture deck styles for CS454/654. Adapted from the CS103 course site and restyled to
+   match the course index: Inter, a white page, accent #2563eb (dark #7aa2ff). */
+:root {
+    --course-page: #fbfbfa;
+    --course-surface: #ffffff;
+    --course-surface-soft: #f4f4f5;
+    --course-ink: #18181b;
+    --course-muted: #71717a;
+    --course-line: #e4e4e7;
+    --course-primary: #2563eb;
+    --course-primary-soft: #eff4ff;
+    --course-nav-height: 60px;
+}
+
+html[data-course-theme="dark"] {
+    --course-page: #0c0c0e;
+    --course-surface: #151518;
+    --course-surface-soft: #1c1c20;
+    --course-ink: #ececee;
+    --course-muted: #8e8e96;
+    --course-line: #26262b;
+    --course-primary: #7aa2ff;
+    --course-primary-soft: #161d33;
+}
+
+html.course-reader-root {
+    height: auto !important;
+    min-height: 100%;
+    overflow: auto !important;
+}
+
+body.course-modern,
+body.course-modern.reveal-viewport {
+    margin: 0;
+    color: var(--course-ink) !important;
+    background: var(--course-page) !important;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.course-modern .reveal {
+    color: var(--course-ink);
+    font-family: inherit;
+    font-size: 42px;
+}
+
+body.course-modern .reveal .slides { text-align: left; }
+
+/* One slide is one card at the 1920x1080 design size. */
+body.course-modern .reveal .slides > section {
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 72px 96px 120px !important;
+    border: 1px solid var(--course-line);
+    border-radius: 24px;
+    background: var(--course-surface);
+    text-align: left;
+}
+
+body.course-modern .reveal h1,
+body.course-modern .reveal h2,
+body.course-modern .reveal h3 {
+    color: var(--course-ink);
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-transform: none;
+    margin: 0 0 0.5em;
+}
+
+body.course-modern .reveal h1 { font-size: 2.1em; }
+body.course-modern .reveal h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--course-line);
+}
+body.course-modern .reveal h3 { font-size: 1.1em; }
+
+body.course-modern .reveal p,
+body.course-modern .reveal li,
+body.course-modern .reveal td,
+body.course-modern .reveal th {
+    color: var(--course-ink);
+    line-height: 1.45;
+}
+
+body.course-modern .reveal p,
+body.course-modern .reveal ul,
+body.course-modern .reveal ol { margin: 0.35em 0 0.6em; }
+body.course-modern .reveal ul,
+body.course-modern .reveal ol { padding-left: 1.1em; }
+body.course-modern .reveal li { margin: 0.25em 0; }
+body.course-modern .reveal li::marker { color: var(--course-primary); }
+
+body.course-modern .reveal .slides a {
+    color: var(--course-primary);
+    text-decoration: none;
+}
+body.course-modern .reveal .slides a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+body.course-modern .reveal strong { font-weight: 600; }
+
+body.course-modern .reveal table {
+    width: 100%;
+    margin: 0.5em 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--course-line);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.72em;
+}
+body.course-modern .reveal th,
+body.course-modern .reveal td {
+    padding: 0.42em 0.6em;
+    border: 0;
+    border-bottom: 1px solid var(--course-line);
+    text-align: left;
+}
+body.course-modern .reveal th { color: var(--course-muted); background: var(--course-surface-soft); font-weight: 600; }
+body.course-modern .reveal tr:last-child td { border-bottom: 0; }
+
+body.course-modern .reveal svg,
+body.course-modern .reveal iframe { max-width: 100%; box-sizing: border-box; }
+
+/* Small label above a heading: the part of the lecture arc a slide belongs to. */
+.course-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    margin-bottom: 0.45em;
+    color: var(--course-primary);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.46em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.course-kicker::before {
+    width: 1.6em;
+    height: 2px;
+    content: "";
+    background: currentColor;
+}
+
+.course-heading-subtitle {
+    display: block;
+    margin-top: 0.2em;
+    color: var(--course-muted);
+    font-size: 0.66em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+}
+
+/* Title slide. */
+body.course-modern .reveal .slides > section.course-title-slide {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+}
+.course-title-slide h1 { margin-bottom: 0.3em; }
+.course-title-slide .course-title-meta { color: var(--course-muted); font-size: 0.8em; }
+.course-title-slide .course-outline-note {
+    margin-top: 1.2em;
+    padding: 0.55em 0.8em;
+    border-radius: 12px;
+    background: var(--course-primary-soft);
+    font-size: 0.62em;
+}
+
+/* "Assumption" line on the title slide and the assumption slides. */
+.course-assumption {
+    display: inline-block;
+    margin: 0.2em 0;
+    padding: 0.2em 0.7em;
+    border: 1px solid var(--course-line);
+    border-radius: 999px;
+    font-size: 0.62em;
+}
+.course-assumption b { color: var(--course-primary); font-weight: 600; }
+
+/* The solvability → time → memory → other ladder, with this lecture's focus marked. */
+.course-ladder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0.2em 0 0.7em;
+    font-size: 0.62em;
+}
+.course-ladder span {
+    padding: 0.25em 0.75em;
+    border: 1px solid var(--course-line);
+    border-radius: 999px;
+    color: var(--course-muted);
+}
+.course-ladder span.is-focus {
+    border-color: var(--course-primary);
+    color: var(--course-primary);
+    background: var(--course-primary-soft);
+    font-weight: 600;
+}
+.course-ladder i { color: var(--course-muted); font-style: normal; }
+
+/* Text beside a figure. */
+.course-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.2em;
+    align-items: center;
+}
+.course-figure {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 0.2em auto;
+    color: var(--course-ink);
+}
+.course-figure text { fill: currentColor; font-family: Inter, system-ui, sans-serif; }
+
+.course-sim {
+    width: 100%;
+    height: 640px;
+    border: 1px solid var(--course-line);
+    border-radius: 14px;
+    background: var(--course-page);
+}
+.course-sim-caption { color: var(--course-muted); font-size: 0.6em; }
+
+.course-reading { font-size: 0.78em; }
+
+/* Step-through figure. */
+.course-stepper { margin: 0.2em 0 0; }
+.course-stepper [data-step]:not(.is-current) { display: none; }
+body.course-modern .reveal .course-stepper-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0.3em;
+    font-size: 0.5em;
+}
+body.course-modern .reveal .course-stepper-controls button {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1px solid var(--course-line);
+    border-radius: 10px;
+    color: var(--course-ink);
+    background: var(--course-surface-soft);
+    font: inherit;
+    cursor: pointer;
+}
+.course-stepper-count { min-width: 7em; color: var(--course-muted); font-variant-numeric: tabular-nums; }
+
+body.course-reader-mode .course-requested-slide { outline: 3px solid var(--course-primary); outline-offset: -3px; }
+
+/* End-of-deck navigation. */
+.lecture-end-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45em;
+    margin-top: 0.8em;
+}
+body.course-modern .reveal .lecture-end-nav > a,
+body.course-modern .reveal .lecture-end-nav > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.6em 0.75em;
+    border: 1px solid var(--course-line);
+    border-radius: 14px;
+    color: var(--course-ink);
+    background: var(--course-surface-soft);
+    font-size: 0.6em;
+    text-decoration: none;
+}
+.lecture-end-nav span span { color: var(--course-muted); }
+body.course-modern .reveal .lecture-end-nav a:hover { border-color: var(--course-primary); }
+.lecture-end-nav .is-disabled { opacity: 0.5; }
+
+/* Reveal chrome. */
+body.course-modern .reveal .controls { right: 16px; bottom: 78px; color: var(--course-primary); }
+body.course-modern .reveal .progress { height: 3px; color: var(--course-primary); }
+body.course-modern .reveal .slide-number {
+    right: 16px;
+    bottom: 72px;
+    border-radius: 8px;
+    color: var(--course-muted);
+    background: var(--course-surface);
+    font-size: 12px;
+}
+
+/* Deck bar. */
+.course-deck-bar {
+    position: fixed;
+    bottom: max(9px, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 10000;
+    width: min(1180px, calc(100vw - 22px));
+    min-height: var(--course-nav-height);
+    display: grid;
+    grid-template-columns: auto auto auto minmax(160px, 1fr) auto auto auto auto auto;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    padding: 5px;
+    transform: translateX(-50%);
+    border: 1px solid var(--course-line);
+    border-radius: 14px;
+    color: var(--course-ink);
+    background: color-mix(in srgb, var(--course-surface) 92%, transparent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    font-family: Inter, system-ui, sans-serif;
+    backdrop-filter: blur(12px);
+}
+body.course-embedded .course-deck-bar,
+body.course-fullscreen .course-deck-bar { display: none !important; }
+
+.course-deck-bar a,
+.course-deck-bar button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--course-muted);
+    background: transparent;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.course-deck-bar a:hover,
+.course-deck-bar button:hover,
+.course-deck-bar a:focus-visible,
+.course-deck-bar button:focus-visible {
+    color: var(--course-ink);
+    background: var(--course-surface-soft);
+    outline: 2px solid var(--course-primary);
+    outline-offset: -2px;
+}
+.course-deck-bar a.course-deck-home,
+.course-deck-bar a.course-deck-home:hover { color: #ffffff; background: var(--course-primary); }
+html[data-course-theme="dark"] .course-deck-bar a.course-deck-home { color: #0c0c0e; }
+.course-control-icon { font-size: 1rem; line-height: 1; }
+.course-deck-title { min-width: 0; padding-inline: 9px; line-height: 1.15; }
+.course-deck-title small,
+.course-deck-title strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.course-deck-title small {
+    color: var(--course-primary);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.course-deck-title strong { margin-top: 3px; font-size: 0.76rem; font-weight: 600; }
+.course-deck-bar .is-disabled,
+.course-deck-bar :disabled { opacity: 0.35; pointer-events: none; }
+
+/* Full screen: one slide at a time. */
+body.course-fullscreen,
+body.course-fullscreen.reveal-viewport { width: 100%; height: 100%; overflow: hidden !important; }
+body.course-fullscreen .reveal { position: fixed !important; inset: 0 !important; }
+body.course-fullscreen .reveal .controls { bottom: 16px; }
+body.course-fullscreen .reveal .slide-number { bottom: 10px; }
+
+/* Reader mode: the deck as a scrolling page of cards. */
+body.course-modern.course-reader-mode.reveal-viewport {
+    height: auto !important;
+    min-height: 100dvh;
+    padding: 0 0 calc(86px + env(safe-area-inset-bottom));
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+}
+body.course-modern.course-reader-mode .reveal {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+    font-size: 18px;
+    touch-action: pan-y;
+}
+body.course-modern.course-reader-mode .reveal .slides {
+    position: static !important;
+    inset: auto !important;
+    width: min(100%, 900px) !important;
+    height: auto !important;
+    display: block !important;
+    box-sizing: border-box;
+    margin: 0 auto !important;
+    padding: 16px 12px 24px !important;
+    overflow: visible !important;
+    transform: none !important;
+    zoom: 1 !important;
+    pointer-events: auto !important;
+}
+body.course-modern.course-reader-mode .reveal .slides > section {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    margin: 0 0 14px !important;
+    padding: clamp(20px, 5vw, 38px) !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    border-radius: 16px;
+    pointer-events: auto !important;
+}
+body.course-modern.course-reader-mode .reveal .slides > section.course-title-slide { min-height: 0 !important; }
+body.course-modern.course-reader-mode .reveal .slides section[hidden] { display: block !important; }
+body.course-modern.course-reader-mode .reveal h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+body.course-modern.course-reader-mode .reveal h2 { font-size: clamp(1.35rem, 5.5vw, 1.9rem); }
+body.course-modern.course-reader-mode .reveal table { display: block; overflow-x: auto; font-size: 0.85em; }
+body.course-modern.course-reader-mode .course-sim { height: auto; aspect-ratio: 16 / 10; }
+body.course-modern.course-reader-mode .course-split { grid-template-columns: 1fr; }
+body.course-modern.course-reader-mode .reveal .controls,
+body.course-modern.course-reader-mode .reveal .progress,
+body.course-modern.course-reader-mode .reveal .slide-number { display: none !important; }
+
+@media (max-width: 760px) {
+    .course-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 980px) {
+    .course-deck-bar {
+        width: calc(100vw - 8px);
+        grid-template-columns: 42px 42px minmax(0, 1fr) 42px 42px 42px 42px;
+        min-height: 56px;
+        gap: 2px;
+        padding: 3px;
+    }
+    .course-lecture-prev,
+    .course-lecture-next { display: none !important; }
+    .course-deck-bar a,
+    .course-deck-bar button { min-width: 40px; padding: 6px; }
+    .course-control-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 430px) {
+    .course-deck-title strong { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.course-modern .reveal * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media print {
+    .course-deck-bar { display: none !important; }
+}

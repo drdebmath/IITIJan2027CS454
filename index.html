@@ -130,6 +130,24 @@
       max-width: 760px; margin: 0 auto; padding: 24px 16px 48px;
       color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line);
     }
+
+    .player { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .tabs { display: flex; gap: 6px; padding: 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button {
+      font: inherit; font-size: .85rem; white-space: nowrap; cursor: pointer;
+      border: 1px solid transparent; background: none; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .tabs button:hover { color: var(--text); }
+    .tabs button[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+    .frame { aspect-ratio: 16 / 10; background: var(--bg); }
+    .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 14px 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .caption .mono { color: var(--accent); }
+    .caption .title { font-weight: 500; margin-top: 2px; }
+    .caption .meta { color: var(--muted); font-size: .9rem; max-width: 34em; }
+    .caption .open { font-size: .9rem; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -257,8 +275,18 @@
 
     <section id="simulators">
       <h2>Simulators</h2>
-      <p style="margin-bottom:14px">Browser simulators for several of the models in the syllabus.</p>
-      <div class="sims">
+      <p style="margin-bottom:16px">Live runs from the browser simulators, one per topic in the syllabus. Pick a scene;
+        open it in full to change the parameters.</p>
+      <div class="player">
+        <div class="tabs" role="tablist" aria-label="Simulator scenes" id="simTabs"></div>
+        <div class="frame"><iframe id="simFrame" title="Simulator" loading="lazy" allow="fullscreen"></iframe></div>
+        <div class="caption">
+          <div><span class="mono" id="simModule"></span><div class="title" id="simTitle"></div>
+            <div class="meta" id="simDesc"></div></div>
+          <a id="simOpen" class="open" target="_blank" rel="noopener">Open full simulator ↗</a>
+        </div>
+      </div>
+      <div class="sims" style="margin-top:16px">
         <a href="https://debasishpattanayak.com/LCMmodel/">LCM robots</a>
         <a href="https://debasishpattanayak.com/CCMModel/">Agents on graphs</a>
         <a href="https://debasishpattanayak.com/BlackHoleSearch/">Black hole search</a>
@@ -266,6 +294,40 @@
         <a href="https://debasishpattanayak.com/MobileAutomata/">Mobile automata</a>
       </div>
     </section>
+    <script>
+      (function () {
+        const B = "https://debasishpattanayak.com/";
+        const scenes = [
+          { label: "Gathering", module: "MODULE 2", title: "Gathering at the centre of gravity", desc: "Each robot looks, computes the centre of gravity of the swarm, and moves towards it.", embed: "LCMmodel/?embed&loop=1&algorithm=Gathering&robots=10&seed=3", full: "LCMmodel/?algorithm=Gathering&robots=10&seed=3" },
+          { label: "Circle formation", module: "MODULE 3", title: "Uniform circle formation", desc: "Asynchronous robots in the Look-Compute-Move cycle spread themselves evenly on a circle.", embed: "LCMmodel/?embed&loop=1&algorithm=CircleFormation&robots=12&seed=7", full: "LCMmodel/?algorithm=CircleFormation&robots=12&seed=7" },
+          { label: "Limited visibility", module: "MODULE 3", title: "Go-To-Center with limited visibility", desc: "Three robots that see only 100 units converge without losing sight of each other; the lines show who sees whom.", embed: "LCMmodel/?embed&loop=1&algorithm=GoToCenter&points=-80,10;0,0;95,-5&visibility=100&scheduler=sequential&speed=turn:1&links=1", full: "LCMmodel/?algorithm=GoToCenter&points=-80,10;0,0;95,-5&visibility=100&scheduler=sequential&speed=turn:1&links=1" },
+          { label: "Crash faults", module: "MODULE 3", title: "Gathering with crashed robots", desc: "The same gathering algorithm when two robots, chosen at random, crash and stop for good.", embed: "LCMmodel/?embed&loop=1&algorithm=Gathering&robots=10&seed=3&num_of_faults=2&fault_type=crash", full: "LCMmodel/?algorithm=Gathering&robots=10&seed=3&num_of_faults=2&fault_type=crash" },
+          { label: "Dispersion", module: "MODULE 4", title: "Dispersion on a graph", desc: "Agents that start together at one node of an unknown graph spread out until every agent has a node of its own.", embed: "CCMModel/?embed&loop=1&algorithm=rooted&family=random&nodes=14&agents=14&seed=7", full: "CCMModel/?algorithm=rooted&family=random&nodes=14&agents=14&seed=7" },
+          { label: "Treasure hunt", module: "MODULE 4", title: "Treasure hunt by exploration sequences", desc: "One agent with no map follows exploration sequences of doubling length through the port numbers until it reaches the treasure.", embed: "MobileAutomata/treasure/?embed=1&autoplay=1&loop=1", full: "MobileAutomata/treasure/" },
+          { label: "Black hole search", module: "MODULE 4", title: "Black hole search on a ring", desc: "Agents on an oriented ring locate the node that destroys every agent entering it, and some of them survive to report it.", embed: "BlackHoleSearch/?embed&loop=1&algorithm=one_two_two&n=8&hole=4", full: "BlackHoleSearch/?algorithm=one_two_two&n=8&hole=4" },
+          { label: "Programmable matter", module: "MODULE 4", title: "Filling a shaft with silent particles", desc: "Particles that cannot communicate enter through one funnel and fill a narrow shaft, each reading only its twelve neighbouring cells.", embed: "SILBOT/?embed&loop=1&scenario=shaft&detect_trapped=1&auto_complete=1&scheduler=synchronous", full: "SILBOT/?scenario=shaft&detect_trapped=1&auto_complete=1&scheduler=synchronous" }
+        ];
+        const tabs = document.getElementById("simTabs"), frame = document.getElementById("simFrame");
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        function show(i) {
+          const s = scenes[i];
+          [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+          frame.src = B + s.embed + "&theme=" + (dark ? "dark" : "light");
+          frame.title = s.title;
+          document.getElementById("simModule").textContent = s.module;
+          document.getElementById("simTitle").textContent = s.title;
+          document.getElementById("simDesc").textContent = s.desc;
+          document.getElementById("simOpen").href = B + s.full;
+        }
+        scenes.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.role = "tab"; b.textContent = s.label;
+          b.onclick = () => show(i);
+          tabs.appendChild(b);
+        });
+        show(0);
+      })();
+    </script>
   </main>
 
   <footer>

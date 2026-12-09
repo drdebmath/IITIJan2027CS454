@@ -58,7 +58,7 @@ def L(**kw):
 
 
 # ---------------------------------------------------------------- Module 1
-L(n=1, module='1', title='Robots in lockstep: gathering under FSYNC',
+L(n=1, module='1', title='Robots in rounds: gathering under FSYNC',
   sub='The robot model, with every robot acting in every round',
   assumption=('oblot', 'The robot model under FSYNC: anonymous, silent, oblivious, disoriented points that Look, Compute and Move together in rounds', 'model: robots in the plane; scheduler', 'new model'),
   needs=[], focus=['solvability'],
@@ -113,7 +113,7 @@ L(n=1, module='1', title='Robots in lockstep: gathering under FSYNC',
           'With non-rigid moves robots may meet early; Balabonski et al. adapt the rule so that early meetings do no harm.',
           'Mobility Matters: oblivious, disoriented robots gather under FSYNC from distinct points, even with non-rigid moves. The proof is checked in the Coq proof assistant.'],
         [C('m1-gather-fsync', 'Gathering in FSYNC', 'solvability', 'fsync gathering non-rigid coq', ['m1-cog', 'm1-scheduler'])]),
-      S('Simulator', 'sim-fsync', 'Gathering in lockstep in the simulator', [], sim='gather-fsync'),
+      S('Simulator', 'sim-fsync', 'Gathering in rounds in the simulator', [], sim='gather-fsync'),
       S('Focus', 'focus', 'What the solution focused on', [
           'Solvability: under FSYNC, oblivious and disoriented robots gather with a rule of one line.',
           'The robots needed no memory, no identifiers and no common axes.',
@@ -129,7 +129,7 @@ L(n=2, module='1', title='Not all at once: convergence under SSYNC',
   sub='What breaks when only some robots act in a round',
   assumption=('ssync', 'SSYNC (semi-synchronous): rounds remain, but in each round the scheduler chooses which robots act', 'scheduler', 'removes'),
   needs=['oblot'], focus=['solvability'],
-  bridge=('Lockstep made gathering easy', [
+  bridge=('Rounds made gathering easy', [
       'Under FSYNC all robots see the same snapshot and compute the same point.',
       'Real robots rarely share a clock.',
       'Today we remove the guarantee that every robot acts in every round.']),
@@ -540,7 +540,7 @@ L(n=10, module='2', title='Identifiers: rendezvous of two agents',
           'Two identical agents at symmetric positions that start at the same time move symmetrically.',
           'For example, on an oriented ring, opposite agents running the same algorithm stay opposite.',
           'Something must differ: labels, a start delay, or the positions.'],
-        [C('m2-graph-symmetry', 'Symmetric positions on graphs', 'solvability', 'symmetric positions lockstep', ['a-graph-agent', 'm1-rv-impossible'])]),
+        [C('m2-graph-symmetry', 'Symmetric positions on graphs', 'solvability', 'symmetric positions synchronous rounds', ['a-graph-agent', 'm1-rv-impossible'])]),
       S('Assumption', 'a-ids', 'Distinct labels', [
           'Each agent has a distinct positive integer label; λ denotes the smaller of the two labels.',
           'Anonymous: no labels. Homonymous: labels may repeat. Labelled: all distinct.',

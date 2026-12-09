@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 28 outline: Programmable matter: leader election">
+<title>Lecture 28: Programmable matter: leader election (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 28</span>
+    <h1>Programmable matter: leader election</h1>
+    <p class="course-title-meta">Particles on a lattice that move by expanding and contracting</p>
+    <p class="course-assumption"><b>New model:</b> The amoebot model: anonymous particles with constant memory on the triangular lattice</p>
+    <p class="course-title-meta">Builds on: Chirality (Lecture 8)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 27</span>
+    <h2>Robots in continuous domains</h2>
+    <ul>
+        <li>Robots in the plane are points that see far; particles touch only their neighbours.</li>
+        <li>Programmable matter asks again the questions of robots in the plane on a lattice.</li>
+        <li>Today: the fourth model, and its first problem.</li>
+    </ul>
+</section>
+<section id="why-pm" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Matter that computes</h2>
+    <ul>
+        <li>Toffoli and Margolus coined programmable matter: matter that changes its properties under program control.</li>
+        <li>Tiny particles with constant memory must organise themselves into a shape.</li>
+        <li>Most algorithms for shape formation first elect a leader.</li>
+    </ul>
+</section>
+<section id="a-amoebot" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Amoebots</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Each particle occupies one node of the triangular lattice (contracted) or two adjacent nodes (expanded).</li>
+        <li>It moves by expanding into an empty neighbour and contracting into one of its two nodes.</li>
+        <li>Particles are anonymous, have constant memory and talk only to neighbours; an adversarial scheduler activates them.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-amoebot-figure" viewBox="0 0 900 310" role="img" aria-label="Three panels on a triangular lattice. Left: a contracted particle occupies one node. Middle: the particle has expanded and occupies two adjacent nodes. Right: it has contracted into the new node. Arrows lead from panel to panel." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >An amoebot moves by expanding and contracting</text>
+  <circle cx="60" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="85" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="110" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="135" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="160" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="185" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="210" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="235" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="110" cy="140" r="20" style="fill:var(--course-surface)"/><circle cx="110" cy="140" r="20" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <text x="135" y="235" font-size="17" text-anchor="middle" font-weight="400" >contracted</text>
+  <circle cx="360" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="385" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="410" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="435" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="460" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="485" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="510" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="535" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <rect x="390" y="120" width="90" height="40" rx="20" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <text x="435" y="235" font-size="17" text-anchor="middle" font-weight="400" >expanded</text>
+  <circle cx="660" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="685" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="710" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="735" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="760" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="785" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="810" cy="140" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="835" cy="183" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="760" cy="140" r="20" style="fill:var(--course-surface)"/><circle cx="760" cy="140" r="20" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <text x="735" y="235" font-size="17" text-anchor="middle" font-weight="400" >contracted again</text>
+  <line x1="260" y1="150" x2="328" y2="150" stroke="currentColor" stroke-width="2.5" /><polygon points="340,150 328,144 328,156" fill="currentColor"/>
+  <line x1="560" y1="150" x2="628" y2="150" stroke="currentColor" stroke-width="2.5" /><polygon points="640,150 628,144 628,156" fill="currentColor"/>
+  <text x="450" y="290" font-size="17" text-anchor="middle" font-weight="400" >one node, then two adjacent nodes, then the new node only</text>
+</svg></div>
+    </div>
+</section>
+<section id="pm-le" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Leader election in programmable matter</h2>
+    <ul>
+        <li>A connected configuration of n anonymous particles.</li>
+        <li>Reach a state with exactly one leader, all others knowing they are not.</li>
+        <li>Time in asynchronous rounds.</li>
+    </ul>
+</section>
+<section id="pm-le-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Compete along the outer boundary</h2>
+    <ul>
+        <li>Particles on the outer boundary can detect that they are on it from their neighbourhood.</li>
+        <li>Candidates on the boundary compete and eliminate each other, using chirality to agree on a direction along it.</li>
+        <li>Holes in the configuration need extra care (details in class).</li>
+    </ul>
+</section>
+<section id="pm-le-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Known bounds on rounds</h2>
+    <ul>
+        <li>Mobility Matters: deterministic leader election with chirality in O(L_out + D) rounds, holes allowed (L_out the length of the outer boundary).</li>
+        <li>Without chirality, a unique leader is still elected deterministically, in O(L_out · n²) rounds.</li>
+        <li>Stationary particles with chirality elect a unique leader unless the configuration is k-symmetric; then k ∈ {2, 3, 6} leaders, which cannot be avoided.</li>
+    </ul>
+</section>
+<section id="sim-silbot" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Silent particles fill a shaft (SILBOT) in the simulator</h2>
+    <iframe class="course-sim" data-sim="SILBOT/?embed&amp;loop=1&amp;scenario=shaft&amp;detect_trapped=1&amp;auto_complete=1&amp;scheduler=synchronous" title="Silent particles fill a shaft (SILBOT) in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">Particles that cannot communicate enter through one funnel and fill a narrow shaft, each reading only its twelve neighbouring cells. <a href="https://debasishpattanayak.com/SILBOT/?scenario=shaft&amp;detect_trapped=1&amp;auto_complete=1&amp;scheduler=synchronous" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability, then time in rounds; symmetry returns as in Lecture 8.</li>
+        <li>SILBOT removes memory and messages: silent oblivious particles elect at most three adjacent leaders in configurations without holes in O(n) rounds.</li>
+        <li>The open questions of every lecture are collected in Mobility Matters.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Amoebots: particles with constant memory on the triangular lattice.</li>
+        <li>With chirality, leader election in O(L_out + D) rounds.</li>
+        <li>Symmetric configurations force up to 2, 3 or 6 leaders for stationary particles.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/model/programmable-matter/">Programmable matter</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/leader-election-amoebots/">Leader election in programmable matter</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/robots-to-particles/">From robots to particles</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/consequential-open-problems/">The most consequential open problems</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

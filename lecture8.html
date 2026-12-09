@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 8 outline: Symmetry and leader election in the plane">
+<title>Lecture 8: Symmetry and leader election in the plane (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 2 · Lecture 8</span>
+    <h1>Symmetry and leader election in the plane</h1>
+    <p class="course-title-meta">When can identical robots agree on one of them?</p>
+    <p class="course-assumption"><b>Assumption added:</b> Chirality: a shared clockwise direction, compared with no agreement</p>
+    <p class="course-title-meta">Builds on: The baseline robot model (Lecture 1)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 7</span>
+    <h2>Assumptions that make tasks solvable</h2>
+    <ul>
+        <li>Synchrony, multiplicity detection, lights and knowledge each made a task solvable.</li>
+        <li>Lecture 4 showed the common enemy: symmetric robots that the adversary keeps symmetric.</li>
+        <li>Module 2 asks how coordination breaks symmetry, starting in the plane.</li>
+    </ul>
+</section>
+<section id="why-leader" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Why elect a leader?</h2>
+    <ul>
+        <li>Many algorithms are easy once one robot is distinguished.</li>
+        <li>A leader can fix a common coordinate system for everyone.</li>
+        <li>Anonymous robots can only use their positions to choose one.</li>
+    </ul>
+</section>
+<section id="symmetricity" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Symmetric robots stay symmetric</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>The symmetricity ρ(R) of a configuration R is the order of its rotational symmetry about the centre of its smallest enclosing circle.</li>
+        <li>If ρ(R) &gt; 1, robots in symmetric positions can be given symmetric frames and activated together.</li>
+        <li>They then compute symmetric moves forever: no single leader can emerge.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-sym-figure" viewBox="0 0 900 340" role="img" aria-label="Two configurations of six robots inside their smallest enclosing circles, drawn dashed. Left: two rings of three robots; turning the picture by 120 degrees about the centre maps the robots onto themselves, so the symmetricity is 3. Right: six robots placed irregularly; no rotation maps them onto themselves, so the symmetricity is 1." xmlns="http://www.w3.org/2000/svg">
+  <text x="225" y="28" font-size="19" text-anchor="middle" font-weight="600" >symmetricity 3</text>
+  <text x="675" y="28" font-size="19" text-anchor="middle" font-weight="600" >symmetricity 1</text>
+  <circle cx="225" cy="175" r="110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="225" cy="65" r="12" style="fill:var(--course-surface)"/><circle cx="225" cy="65" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="191" cy="125" r="12" style="fill:var(--course-surface)"/><circle cx="191" cy="125" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="130" cy="230" r="12" style="fill:var(--course-surface)"/><circle cx="130" cy="230" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="199" cy="229" r="12" style="fill:var(--course-surface)"/><circle cx="199" cy="229" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="320" cy="230" r="12" style="fill:var(--course-surface)"/><circle cx="320" cy="230" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="285" cy="170" r="12" style="fill:var(--course-surface)"/><circle cx="285" cy="170" r="12" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="225" cy="175" r="4" fill="currentColor"/>
+  <circle cx="675" cy="175" r="110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="675" cy="65" r="12" style="fill:var(--course-surface)"/><circle cx="675" cy="65" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="580" cy="230" r="12" style="fill:var(--course-surface)"/><circle cx="580" cy="230" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="770" cy="230" r="12" style="fill:var(--course-surface)"/><circle cx="770" cy="230" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="640" cy="160" r="12" style="fill:var(--course-surface)"/><circle cx="640" cy="160" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="720" cy="120" r="12" style="fill:var(--course-surface)"/><circle cx="720" cy="120" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="690" cy="205" r="12" style="fill:var(--course-surface)"/><circle cx="690" cy="205" r="12" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <text x="225" y="320" font-size="16" text-anchor="middle" font-weight="400" >turning by 120° maps the six robots onto themselves</text>
+  <text x="675" y="320" font-size="16" text-anchor="middle" font-weight="400" >no rotation maps the six robots onto themselves</text>
+</svg></div>
+    </div>
+</section>
+<section id="a-chirality" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Four levels of agreement on orientation</h2>
+    <ul>
+        <li>Disoriented: each robot has its own axes, unit and handedness.</li>
+        <li>Chirality: all robots agree on what clockwise means.</li>
+        <li>One axis: all agree on one direction (say North). Compass: all agree on both axes.</li>
+        <li>Today we compare no agreement with chirality.</li>
+    </ul>
+</section>
+<section id="le-plane" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Leader election in the plane</h2>
+    <ul>
+        <li>n anonymous robots at distinct points must agree on a single robot.</li>
+        <li>Each robot decides from its own snapshot.</li>
+        <li>Which configurations allow it, with and without chirality?</li>
+    </ul>
+</section>
+<section id="sec-strings" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Read the configuration around the smallest enclosing circle</h2>
+    <ul>
+        <li>The smallest enclosing circle is unique and every robot computes it from its snapshot.</li>
+        <li>Describe the configuration as a cyclic string of angles and distances seen from the centre.</li>
+        <li>Elect the robot whose string is lexicographically smallest, when the smallest string is unique.</li>
+        <li>Without chirality, read the string in both directions.</li>
+    </ul>
+</section>
+<section id="lyndon" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>An exact characterisation</h2>
+    <ul>
+        <li>If the smallest rotation is unique, every robot computes the same leader.</li>
+        <li>If not, the configuration has a symmetry that the adversary can preserve.</li>
+        <li>Mobility Matters: Dieudonné, Levé, Petit and Villain characterise when leader election is possible, using Lyndon words, with and without chirality.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability: an exact characterisation of the configurations that admit a leader.</li>
+        <li>Leader election reappears as the core of pattern formation (Lecture 14).</li>
+        <li>Next lecture: when the start is symmetric, randomness can break the tie.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Symmetricity measures how symmetric a configuration is.</li>
+        <li>Symmetric robots can be kept symmetric, so no leader emerges.</li>
+        <li>Leader election is characterised by strings around the smallest enclosing circle.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/leader-election-plane/">Leader election in the plane</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/symmetry-breaking/">Symmetry is the adversary</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 13 outline: Communication: collaborative tree exploration">
+<title>Lecture 13: Communication: collaborative tree exploration (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 2 · Lecture 13</span>
+    <h1>Communication: collaborative tree exploration</h1>
+    <p class="course-title-meta">How much faster is a team, and what must it say?</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Communication range: none, whiteboards only, or complete</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6), Local communication (Lecture 12)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 12</span>
+    <h2>Local communication</h2>
+    <ul>
+        <li>Agents that talk when co-located elect a leader in O(n) rounds.</li>
+        <li>How much does a team gain from communication, and from which kind?</li>
+        <li>Today: k agents explore a tree together.</li>
+    </ul>
+</section>
+<section id="why-collab" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>A team should be faster than one agent</h2>
+    <ul>
+        <li>One agent explores a tree with n nodes in about 2n moves.</li>
+        <li>k agents could, ideally, share the work: about n/k + D rounds.</li>
+        <li>How close can an online team get without knowing the tree?</li>
+    </ul>
+</section>
+<section id="a-comm-range" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>What the team can say</h2>
+    <ul>
+        <li>Complete communication: every agent knows what every other has seen.</li>
+        <li>Whiteboards only: agents write and read at the node they occupy.</li>
+        <li>No communication: each agent is on its own.</li>
+        <li>Why it matters: without communication, k agents are no faster than one.</li>
+    </ul>
+</section>
+<section id="collab-trees" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Collaborative tree exploration</h2>
+    <ul>
+        <li>k agents start at the root of an unknown tree with n nodes and depth D.</li>
+        <li>In each round every agent traverses at most one edge; the team must visit every node.</li>
+        <li>Measure: the competitive ratio against the offline optimum Θ(n/k + D).</li>
+    </ul>
+</section>
+<section id="collab-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Split the team at unexplored branches</h2>
+    <ul>
+        <li>At a node with unexplored subtrees, divide the agents among them as evenly as possible.</li>
+        <li>Agents that finish a subtree return and are reassigned.</li>
+        <li>Fraigniaud, Gąsieniec, Kowalski and Pelc: splitting the team at branches gives an O(k / log k) competitive ratio.</li>
+    </ul>
+</section>
+<section id="collab-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Known competitive ratios</h2>
+    <ul>
+        <li>Complete communication: the best known competitive ratio is O(log² k); for every k, some trees force a ratio of Ω(log k / log log k).</li>
+        <li>Whiteboards only: the original algorithm still gives O(k / log k).</li>
+        <li>No communication: k agents are no faster than one.</li>
+        <li>Graphs with cycles: it is not known whether any algorithm beats depth-first search by more than a constant.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Time, through the competitive ratio, and its price as communication weakens.</li>
+        <li>With k = n agents, exploration becomes dispersion (Lecture 21).</li>
+        <li>Module 3 next: forming patterns in the plane.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Competitive ratio against the offline optimum Θ(n/k + D).</li>
+        <li>Complete communication: the ratio is O(log² k), and some trees force Ω(log k / log log k).</li>
+        <li>No communication: no speed gain at all.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/collaborative-exploration/">Collaborative exploration</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/exploration-to-dispersion/">From exploration to dispersion</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

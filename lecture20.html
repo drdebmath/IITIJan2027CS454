@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 20 outline: Pebbles: exploring without knowing n">
+<title>Lecture 20: Pebbles: exploring without knowing n (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 20</span>
+    <h1>Pebbles: exploring without knowing n</h1>
+    <p class="course-title-meta">Exploring with a marker the agent carries</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Pebbles: the agent carries tokens it can drop and pick up</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 19</span>
+    <h2>Exploration with stop needed knowledge</h2>
+    <ul>
+        <li>Exploration with stop needed a bound on n.</li>
+        <li>Without it, the agent cannot be sure it has seen everything.</li>
+        <li>Today: replace knowledge by a marker the agent can carry.</li>
+    </ul>
+</section>
+<section id="why-pebbles" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Leave a mark, recognise it later</h2>
+    <ul>
+        <li>Breadcrumbs: the oldest exploration trick.</li>
+        <li>In an anonymous graph, a marker is the only way to recognise a node.</li>
+        <li>Markers come as whiteboards (memory at nodes) or as movable tokens and pebbles.</li>
+    </ul>
+</section>
+<section id="a-pebble" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Pebbles, tokens and whiteboards</h2>
+    <ul>
+        <li>Pebble or token: an object the agent drops at a node and picks up later.</li>
+        <li>Whiteboard: a little memory at every node that visiting agents read and write.</li>
+        <li>Why: without a marker or a bound on n, exploration with stop is impossible (Lecture 7).</li>
+    </ul>
+</section>
+<section id="explore-pebble" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Exploration with stop and pebbles</h2>
+    <ul>
+        <li>One agent, anonymous graph, nothing known about n.</li>
+        <li>Visit every node and stop (or return). Count memory and pebbles.</li>
+    </ul>
+</section>
+<section id="pebble-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Test whether a node is new</h2>
+    <ul>
+        <li>Drop the pebble, walk, and see whether you come back to it; returning to the pebble recognises a node.</li>
+        <li>Repeating such tests builds a map node by node.</li>
+        <li>With k ≥ 1 distinct markers, an agent builds a map of the graph in O(mn) moves.</li>
+    </ul>
+</section>
+<section id="pebble-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Pebbles against memory</h2>
+    <ul>
+        <li>One pebble makes stopping possible; in the worst case over graphs with n nodes, the agent then needs Ω(log n) bits.</li>
+        <li>Θ(log log n) pebbles are necessary and sufficient for an agent with constant memory, which explores in polynomial time and returns.</li>
+        <li>A memoryless automaton explores every connected graph with 2 pebbles, and 2 is the minimum.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability (a marker replaces knowledge), then memory: a trade-off between bits and pebbles.</li>
+        <li>Directed graphs, with no way back, need far more memory.</li>
+        <li>Next lecture: many agents, where settled agents act as markers.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>A marker replaces knowledge of n.</li>
+        <li>One pebble makes stopping possible; in the worst case over graphs with n nodes, the agent needs Ω(log n) bits.</li>
+        <li>Θ(log log n) pebbles suffice for an agent with constant memory.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/exploration/one-pebble/">Exploration with one pebble</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/exploration/pebbles/">Pebbles</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/map-construction/">Map construction</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

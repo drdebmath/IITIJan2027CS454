@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 15 outline: Non-rigid moves: uniform circle formation">
+<title>Lecture 15: Non-rigid moves: uniform circle formation (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 3 · Lecture 15</span>
+    <h1>Non-rigid moves: uniform circle formation</h1>
+    <p class="course-title-meta">A pattern that needs no agreement</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Non-rigid moves: the adversary may stop a robot after it has moved at least δ</p>
+    <p class="course-title-meta">Builds on: The baseline robot model (Lecture 1)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 14</span>
+    <h2>Arbitrary patterns need agreement</h2>
+    <ul>
+        <li>Arbitrary patterns need agreement or a leader.</li>
+        <li>Some patterns are as symmetric as the start can be.</li>
+        <li>Today: the regular polygon, with the weakest robots and the weakest movement.</li>
+    </ul>
+</section>
+<section id="why-circle" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Spread evenly on a circle</h2>
+    <ul>
+        <li>Even spacing on a circle: patrolling a perimeter, or a starting formation.</li>
+        <li>A regular n-gon has the largest possible rotational symmetry for n points.</li>
+        <li>So symmetric starts are less of an obstacle.</li>
+    </ul>
+</section>
+<section id="a-non-rigid" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Rigid and non-rigid moves</h2>
+    <ul>
+        <li>Rigid: a robot always reaches the destination it computed.</li>
+        <li>Non-rigid: the adversary may stop it early, but only after a distance δ &gt; 0 (or at the destination).</li>
+        <li>Today we insist on non-rigid moves and no agreement: the weakest robots of Lecture 1.</li>
+    </ul>
+</section>
+<section id="ucf" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Uniform circle formation</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>n robots at distinct points must reach the vertices of a regular n-gon (any position and size) and stay.</li>
+        <li>Oblivious, disoriented, ASYNC, non-rigid.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-ngon-figure" viewBox="0 0 900 350" role="img" aria-label="Left: eight robots at arbitrary distinct points. An arrow leads to the right: the same eight robots at the corners of a regular octagon, drawn dashed. Any start of distinct points can end as a regular polygon." xmlns="http://www.w3.org/2000/svg">
+  <text x="225" y="28" font-size="19" text-anchor="middle" font-weight="600" >start</text>
+  <text x="675" y="28" font-size="19" text-anchor="middle" font-weight="600" >regular 8-gon</text>
+  <circle cx="120" cy="120" r="11" style="fill:var(--course-surface)"/><circle cx="120" cy="120" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="200" cy="90" r="11" style="fill:var(--course-surface)"/><circle cx="200" cy="90" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="330" cy="140" r="11" style="fill:var(--course-surface)"/><circle cx="330" cy="140" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="290" cy="230" r="11" style="fill:var(--course-surface)"/><circle cx="290" cy="230" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="160" cy="260" r="11" style="fill:var(--course-surface)"/><circle cx="160" cy="260" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="240" cy="180" r="11" style="fill:var(--course-surface)"/><circle cx="240" cy="180" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="110" cy="200" r="11" style="fill:var(--course-surface)"/><circle cx="110" cy="200" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="340" cy="280" r="11" style="fill:var(--course-surface)"/><circle cx="340" cy="280" r="11" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2"/>
+  <polygon points="781,224 719,286 631,286 569,224 569,136 631,74 719,74 781,136" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <circle cx="781" cy="224" r="11" style="fill:var(--course-surface)"/><circle cx="781" cy="224" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="719" cy="286" r="11" style="fill:var(--course-surface)"/><circle cx="719" cy="286" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="631" cy="286" r="11" style="fill:var(--course-surface)"/><circle cx="631" cy="286" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="569" cy="224" r="11" style="fill:var(--course-surface)"/><circle cx="569" cy="224" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="569" cy="136" r="11" style="fill:var(--course-surface)"/><circle cx="569" cy="136" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="631" cy="74" r="11" style="fill:var(--course-surface)"/><circle cx="631" cy="74" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="719" cy="74" r="11" style="fill:var(--course-surface)"/><circle cx="719" cy="74" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="781" cy="136" r="11" style="fill:var(--course-surface)"/><circle cx="781" cy="136" r="11" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <line x1="400" y1="180" x2="508" y2="180" stroke="currentColor" stroke-width="2.5" /><polygon points="520,180 508,174 508,186" fill="currentColor"/>
+  <text x="450" y="330" font-size="17" text-anchor="middle" font-weight="400" >any start of distinct points can end as a regular polygon</text>
+</svg></div>
+    </div>
+</section>
+<section id="ucf-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>First a circle, then even spacing</h2>
+    <ul>
+        <li>A common approach uses the smallest enclosing circle as the target circle.</li>
+        <li>Move robots onto it without changing it.</li>
+        <li>Then shift robots along the circle towards equal angles, never breaking the circle.</li>
+        <li>Special configurations need their own moves (outline in class).</li>
+    </ul>
+</section>
+<section id="ucf-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>From SSYNC to ASYNC</h2>
+    <ul>
+        <li>Show each phase is entered and left correctly under every ASYNC schedule and every early stop.</li>
+        <li>Défago and Konagaya (SSYNC): form a circle, then converge towards uniform; Dieudonné, Labbani-Igbida and Petit: first deterministic solution for n ≥ 5 in SSYNC.</li>
+        <li>Flocchini, Prencipe, Santoro and Viglietta: oblivious, disoriented, non-rigid ASYNC robots form a regular n-gon from any configuration of distinct points, for every n (n = 4 by Mamino and Viglietta).</li>
+    </ul>
+</section>
+<section id="sim-circle" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Uniform circle formation in the simulator</h2>
+    <iframe class="course-sim" data-sim="LCMmodel/?embed&amp;loop=1&amp;algorithm=CircleFormation&amp;robots=12&amp;seed=7" title="Uniform circle formation in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">Asynchronous robots in the Look-Compute-Move cycle spread themselves evenly on a circle. <a href="https://debasishpattanayak.com/LCMmodel/?algorithm=CircleFormation&amp;robots=12&amp;seed=7" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability for the weakest robots and movement.</li>
+        <li>Time is open: can oblivious robots without lights form a uniform circle in O(1) epochs?</li>
+        <li>Next lecture: robots that block each other's view, and lights that restore visibility.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Non-rigid moves: the adversary may stop a robot after δ.</li>
+        <li>Uniform circle formation is solvable for oblivious, disoriented, non-rigid ASYNC robots, for every n.</li>
+        <li>Constant time without lights is open.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/uniform-circle-formation/">Uniform circle formation</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/circle-formation/">Circle formation</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

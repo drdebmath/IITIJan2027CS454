@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 25 outline: Continuous search: the cow path problem">
+<title>Lecture 25: Continuous search: the cow path problem (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 25</span>
+    <h1>Continuous search: the cow path problem</h1>
+    <p class="course-title-meta">Find a target at an unknown distance</p>
+    <p class="course-assumption"><b>New model:</b> Search in a known continuous domain: robots with unit speed, target at an unknown point</p>
+    
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 24</span>
+    <h2>Agents on graphs</h2>
+    <ul>
+        <li>Graphs are discrete; the agent learns the network as it moves.</li>
+        <li>In geometric search the domain is known; only the target is unknown.</li>
+        <li>Today: the third model, and its simplest problem.</li>
+    </ul>
+</section>
+<section id="why-search" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Searching an unbounded line</h2>
+    <ul>
+        <li>A robot on a road looking for an exit, without knowing in which direction or how far.</li>
+        <li>Bellman posed the linear search problem in 1963; Beck analysed it in 1964.</li>
+        <li>Rediscovered in computer science as the cow path problem.</li>
+    </ul>
+</section>
+<section id="a-geom" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Robots in a known domain</h2>
+    <ul>
+        <li>Robots move with at most unit speed in a known domain: a line, rays, a disk, a polygon.</li>
+        <li>A target lies at an unknown point; a robot recognises it only when it reaches it.</li>
+        <li>Measure: the competitive ratio, the largest value over all target positions of the search time divided by the distance to the target.</li>
+    </ul>
+</section>
+<section id="linear-search" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Linear search</h2>
+    <ul>
+        <li>One robot at the origin of a line; the target at unknown distance d ≥ 1, on either side.</li>
+        <li>Minimise the competitive ratio.</li>
+    </ul>
+</section>
+<section id="doubling" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Double the turning point</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Go 1 to the right, back, 2 to the left, back, 4 to the right, and so on.</li>
+        <li>Each excursion doubles the distance.</li>
+        <li>Worst case: the target lies just beyond a turning point.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-doubling-figure" viewBox="0 0 900 395" role="img" aria-label="A horizontal line with the origin marked. Five excursions are drawn one above the other: to +1 and back, to −2 and back, to +4 and back, to −8 and back, and to +16. Each excursion goes twice as far as the previous one, on the other side, and returns to the origin." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Doubling the turning point on a line</text>
+  <line x1="40" y1="300" x2="860" y2="300" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="290" x2="450" y2="310" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="335" font-size="16" text-anchor="middle" font-weight="400" >origin</text>
+  <line x1="450" y1="60" x2="464" y2="60" stroke="currentColor" stroke-width="2" /><polygon points="476,60 464,54 464,66" fill="currentColor"/>
+  <line x1="476" y1="74" x2="459" y2="74" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><polygon points="450,74 459,78 459,70" fill="currentColor"/>
+  <text x="492" y="66" font-size="15" text-anchor="start" font-weight="400" >+1</text>
+  <line x1="450" y1="104" x2="410" y2="104" stroke="currentColor" stroke-width="2" /><polygon points="398,104 410,110 410,98" fill="currentColor"/>
+  <line x1="398" y1="118" x2="441" y2="118" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><polygon points="450,118 441,114 441,122" fill="currentColor"/>
+  <text x="382" y="110" font-size="15" text-anchor="end" font-weight="400" >−2</text>
+  <line x1="450" y1="148" x2="542" y2="148" stroke="currentColor" stroke-width="2" /><polygon points="554,148 542,142 542,154" fill="currentColor"/>
+  <line x1="554" y1="162" x2="459" y2="162" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><polygon points="450,162 459,166 459,158" fill="currentColor"/>
+  <text x="570" y="154" font-size="15" text-anchor="start" font-weight="400" >+4</text>
+  <line x1="450" y1="192" x2="254" y2="192" stroke="currentColor" stroke-width="2" /><polygon points="242,192 254,198 254,186" fill="currentColor"/>
+  <line x1="242" y1="206" x2="441" y2="206" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><polygon points="450,206 441,202 441,210" fill="currentColor"/>
+  <text x="226" y="198" font-size="15" text-anchor="end" font-weight="400" >−8</text>
+  <line x1="450" y1="236" x2="838" y2="236" stroke="currentColor" stroke-width="2" /><polygon points="850,236 838,230 838,242" fill="currentColor"/>
+  <line x1="850" y1="250" x2="459" y2="250" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><polygon points="450,250 459,254 459,246" fill="currentColor"/>
+  <text x="866" y="242" font-size="15" text-anchor="start" font-weight="400" >+16</text>
+  <text x="450" y="375" font-size="16" text-anchor="middle" font-weight="400" >go out 1, 2, 4, 8, 16 alternately right and left, returning to the origin each time</text>
+</svg></div>
+    </div>
+</section>
+<section id="ratio-nine" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Ratio 9 is optimal</h2>
+    <ul>
+        <li>Sum the excursions before the target is found: a geometric series gives at most 9d.</li>
+        <li>Lower bound: an adversary places the target just past the turning point of any strategy.</li>
+        <li>Mobility Matters: doubling gives competitive ratio 9, and nothing deterministic does better.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Time, as an exact constant: the competitive ratio.</li>
+        <li>m rays: the optimal deterministic ratio is 1 + 2mᵐ / (m − 1)ᵐ⁻¹; randomization lowers the line's ratio to about 4.5911.</li>
+        <li>Next lecture: several robots, and how they communicate.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Search in a known domain; competitive ratio.</li>
+        <li>Doubling the turning point gives ratio 9 on the line.</li>
+        <li>No deterministic strategy does better.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/linear-search/">Linear search</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/linear-search/line/">One robot on a line</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/search-to-evacuation/">From the cow path to evacuation</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

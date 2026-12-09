@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 5 outline: Internal and external lights">
+<title>Lecture 5: Internal and external lights (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 1 · Lecture 5</span>
+    <h1>Internal and external lights</h1>
+    <p class="course-title-meta">Splitting memory from communication</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Internal or external lights (FSTA, FCOM): a light that only its owner sees, or only the others see</p>
+    <p class="course-title-meta">Builds on: Lights (LUMI) (Lecture 4), Full synchrony (FSYNC) (Lecture 2)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 4</span>
+    <h2>Two colours suffice</h2>
+    <ul>
+        <li>A light visible to both robots gives rendezvous in ASYNC with 2 colours.</li>
+        <li>A LUMI light is two things at once: memory and a message.</li>
+        <li>Today we separate them and count colours again.</li>
+    </ul>
+</section>
+<section id="why-split" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Memory or communication: which one helps?</h2>
+    <ul>
+        <li>A robot may need to remember its own phase.</li>
+        <li>Or it may need to tell the other robot something.</li>
+        <li>Weakening the light in each direction shows which role a task needs.</li>
+    </ul>
+</section>
+<section id="a-fsta-fcom" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Four light models</h2>
+    <ul>
+        <li>OBLOT: no light.</li>
+        <li>FSTA (finite state): a robot sees only its own light, that is, constant internal memory.</li>
+        <li>FCOM (finite communication): a robot sees only the others' lights.</li>
+        <li>LUMI: every light is visible to everyone.</li>
+    </ul>
+</section>
+<section id="rv-ssync-lights" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Rendezvous in SSYNC with a weaker light</h2>
+    <ul>
+        <li>Two robots, SSYNC, with an FCOM light or an FSTA light.</li>
+        <li>How many colours are needed, and do the robots need to know the minimum move δ?</li>
+    </ul>
+</section>
+<section id="rv-fsta-fcom" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Three colours suffice in SSYNC</h2>
+    <ul>
+        <li>FCOM, SSYNC: 3 colours suffice and 2 are impossible.</li>
+        <li>FSTA, SSYNC, non-rigid: 3 colours suffice if the robots know δ; 2 are impossible.</li>
+        <li>FSTA, SSYNC, rigid moves: exactly 3 colours.</li>
+        <li>Algorithm idea: the colour sequence encodes a phase that survives arbitrary activations (details in class).</li>
+    </ul>
+</section>
+<section id="rv-fsta-lower" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Why two colours fail</h2>
+    <ul>
+        <li>With two colours, build an activation sequence that returns the pair to a symmetric situation.</li>
+        <li>The adversary repeats it forever, so the robots never meet.</li>
+        <li>Statement and proof idea in class.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Memory: the exact number of colours, as each half of the light is taken away.</li>
+        <li>Open: whether robots with internal lights (FSTA) can meet in ASYNC at all.</li>
+        <li>Next lecture: a new model, agents on graphs, where memory is counted in bits.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>FSTA lights are internal memory; FCOM lights are messages.</li>
+        <li>In SSYNC both give rendezvous with 3 colours, and 2 are impossible.</li>
+        <li>FSTA rendezvous in ASYNC is open.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/two-fcom-ssync/">Rendezvous, FCOM, SSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/two-fsta/">Rendezvous, FSTA, SSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/two-fsta-async/">Rendezvous, FSTA, ASYNC</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 23 outline: Hostile nodes: black hole search">
+<title>Lecture 23: Hostile nodes: black hole search (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 23</span>
+    <h1>Hostile nodes: black hole search</h1>
+    <p class="course-title-meta">Find the node that destroys agents</p>
+    <p class="course-assumption"><b>Assumption added:</b> A black hole: a node that destroys every agent entering it; agents use whiteboards; asynchronous</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6), Pebbles (Lecture 20)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Other parameters"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 22</span>
+    <h2>An adversary that removes edges</h2>
+    <ul>
+        <li>The dynamic adversary blocked agents but never harmed them.</li>
+        <li>A black hole destroys every agent that enters, leaving no trace.</li>
+        <li>Today: how many agents must be sacrificed, and how many moves are needed?</li>
+    </ul>
+</section>
+<section id="why-bhs" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>A node that kills visitors</h2>
+    <ul>
+        <li>A crashed host that deletes incoming agents, or a malicious one.</li>
+        <li>Agents must locate it, and at least one must survive and know where it is.</li>
+        <li>The measures are team size and cost (moves).</li>
+    </ul>
+</section>
+<section id="a-black-hole" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>A black hole and whiteboards</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Exactly one node is a black hole; all others are safe; agents start at a safe home base.</li>
+        <li>Asynchronous agents: an agent that has not returned may just be slow.</li>
+        <li>Whiteboards at nodes let agents leave warnings.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-ring-figure" viewBox="0 0 900 385" role="img" aria-label="A ring of eight nodes. The top node is the home base where the agents start. The bottom node, filled solid, is the black hole: every agent that enters it is destroyed without trace. The other six nodes are safe." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Black hole search on a ring of 8 nodes</text>
+  <line x1="450" y1="55" x2="542" y2="93" stroke="currentColor" stroke-width="2"/>
+  <line x1="542" y1="93" x2="580" y2="185" stroke="currentColor" stroke-width="2"/>
+  <line x1="580" y1="185" x2="542" y2="277" stroke="currentColor" stroke-width="2"/>
+  <line x1="542" y1="277" x2="450" y2="315" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="315" x2="358" y2="277" stroke="currentColor" stroke-width="2"/>
+  <line x1="358" y1="277" x2="320" y2="185" stroke="currentColor" stroke-width="2"/>
+  <line x1="320" y1="185" x2="358" y2="93" stroke="currentColor" stroke-width="2"/>
+  <line x1="358" y1="93" x2="450" y2="55" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="55" r="20" style="fill:var(--course-surface)"/><circle cx="450" cy="55" r="20" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="542" cy="93" r="20" style="fill:var(--course-surface)"/><circle cx="542" cy="93" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="580" cy="185" r="20" style="fill:var(--course-surface)"/><circle cx="580" cy="185" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="542" cy="277" r="20" style="fill:var(--course-surface)"/><circle cx="542" cy="277" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="315" r="20" fill="currentColor"/>
+  <circle cx="358" cy="277" r="20" style="fill:var(--course-surface)"/><circle cx="358" cy="277" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="320" cy="185" r="20" style="fill:var(--course-surface)"/><circle cx="320" cy="185" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="358" cy="93" r="20" style="fill:var(--course-surface)"/><circle cx="358" cy="93" r="20" fill="rgba(120,120,130,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="525" y="61" font-size="16" text-anchor="start" font-weight="400" >home base</text>
+  <text x="482" y="321" font-size="16" text-anchor="start" font-weight="400" >black hole</text>
+  <text x="450" y="365" font-size="17" text-anchor="middle" font-weight="400" >Every agent that enters the black hole is destroyed without trace.</text>
+</svg></div>
+    </div>
+</section>
+<section id="bhs-ring" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Black hole search in a ring</h2>
+    <ul>
+        <li>An anonymous ring of known size n, two co-located asynchronous agents with whiteboards.</li>
+        <li>Locate the black hole; at least one agent survives.</li>
+        <li>Count the moves.</li>
+    </ul>
+</section>
+<section id="cautious-walk" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Cautious walk, and dividing the work</h2>
+    <ul>
+        <li>Cautious walk: before crossing an unexplored edge, leave a mark saying so; after returning safely, mark the edge safe.</li>
+        <li>No other agent enters an edge marked as being explored, so at most one agent is lost on it.</li>
+        <li>The two agents explore disjoint parts of the ring and repeatedly split the remaining unexplored part.</li>
+    </ul>
+</section>
+<section id="bhs-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Team size and number of moves</h2>
+    <ul>
+        <li>When only one unexplored node remains, it is the black hole.</li>
+        <li>Mobility Matters: in a ring of known size, two co-located asynchronous agents are necessary and sufficient, at optimal cost Θ(n log n).</li>
+        <li>Arbitrary graphs without a map: Δ + 1 agents suffice, and some graphs of maximum degree Δ need Δ + 1.</li>
+        <li>Without a map, the cost is Θ(n²) moves in the worst case over graphs with n nodes.</li>
+    </ul>
+</section>
+<section id="sim-bhs" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Black hole search in the simulator</h2>
+    <iframe class="course-sim" data-sim="BlackHoleSearch/?embed&amp;loop=1&amp;algorithm=one_two_two&amp;n=8&amp;hole=4" title="Black hole search in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">Agents on an oriented ring locate the node that destroys every agent entering it, and some of them survive to report it. <a href="https://debasishpattanayak.com/BlackHoleSearch/?algorithm=one_two_two&amp;n=8&amp;hole=4" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Other parameters"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <ul>
+        <li>Other parameters: number of agents first, then number of moves.</li>
+        <li>Tokens can replace whiteboards: with a map, two agents and one pebble each, Θ(n log n) moves.</li>
+        <li>Next lecture: a contaminated network, where the hostile entity moves.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>A black hole destroys every agent that enters.</li>
+        <li>Cautious walk limits losses to one agent per edge being explored.</li>
+        <li>Ring: two agents, Θ(n log n) moves; arbitrary graphs: Δ + 1 agents, Θ(n²) moves.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/black-hole-search/">Black hole search</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/black-hole-search/async-ring/">Asynchronous ring</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/faults-across-models/">When agents fail</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 14 outline: Agreement: arbitrary pattern formation">
+<title>Lecture 14: Agreement: arbitrary pattern formation (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 3 · Lecture 14</span>
+    <h1>Agreement: arbitrary pattern formation</h1>
+    <p class="course-title-meta">Which shapes can robots form, and from where?</p>
+    <p class="course-assumption"><b>Assumption added:</b> Stronger agreement: one common axis, or a full compass</p>
+    <p class="course-title-meta">Builds on: The baseline robot model (Lecture 1), Chirality (Lecture 8)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 13</span>
+    <h2>Breaking symmetry</h2>
+    <ul>
+        <li>Lecture 8: leader election in the plane is decided by symmetry.</li>
+        <li>Pattern formation generalises gathering: form any given shape.</li>
+        <li>Today: how much agreement on orientation pattern formation needs.</li>
+    </ul>
+</section>
+<section id="why-patterns" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Robots that take a shape</h2>
+    <ul>
+        <li>Formations for coverage, sensing or transport.</li>
+        <li>Gathering, circle formation and uniform circle formation are special patterns.</li>
+        <li>Pattern formation became the testbed of the theory of robots in the plane.</li>
+    </ul>
+</section>
+<section id="why-agreement" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Symmetry limits the reachable patterns</h2>
+    <ul>
+        <li>With chirality, a pattern F is formable from a configuration R exactly when ρ(R) divides ρ(F).</li>
+        <li>Without agreement, an arbitrary pattern is formable exactly from the configurations in which a leader can be elected.</li>
+        <li>Symmetric starts limit which patterns are reachable.</li>
+    </ul>
+</section>
+<section id="a-compass" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>One axis or a compass</h2>
+    <ul>
+        <li>One axis: all robots agree on the direction North.</li>
+        <li>Compass: all robots agree on both axes.</li>
+        <li>Agreement removes the rotations the adversary could exploit.</li>
+    </ul>
+</section>
+<section id="apf" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Arbitrary pattern formation</h2>
+    <ul>
+        <li>Every robot is given the same pattern P of n points, in its own coordinates.</li>
+        <li>The robots must reach a configuration similar to P (up to translation, rotation, scaling; reflection too without chirality) and stay.</li>
+        <li>ASYNC, oblivious robots.</li>
+    </ul>
+</section>
+<section id="apf-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Agree on a frame, then fill the pattern</h2>
+    <ul>
+        <li>Use agreement (or an elected leader) to fix a common coordinate system.</li>
+        <li>Map the pattern to target points in the common frame.</li>
+        <li>Move robots one at a time to targets, never creating a symmetry or changing the reference.</li>
+    </ul>
+</section>
+<section id="apf-results" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>The reference survives every step</h2>
+    <ul>
+        <li>Invariant: the reference (leader or frame) is recognisable in every intermediate configuration.</li>
+        <li>Compass: any number of robots forms any pattern.</li>
+        <li>One axis: any odd number of robots forms any pattern; an even number cannot, in the worst case.</li>
+        <li>With chirality, pattern formation and leader election are equivalent for n ≥ 4.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability: exact conditions, ladder step by ladder step (none, chirality, one axis, compass).</li>
+        <li>Randomness also helps: with one random bit per cycle, n ≥ 5 robots form any pattern except gathering.</li>
+        <li>Next lecture: a pattern that needs no agreement at all.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Pattern formation is limited by symmetricity: with chirality, ρ(R) must divide ρ(F).</li>
+        <li>Compass: any pattern; one axis: any pattern for odd n.</li>
+        <li>With chirality, pattern formation and leader election are equivalent for n ≥ 4.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/pattern-formation/">Pattern formation</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/pattern-formation/compass/">Compass</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/pattern-formation/one-axis/">One axis</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

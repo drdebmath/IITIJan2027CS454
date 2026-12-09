@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 22 outline: Dynamic graphs: exploring a changing ring">
+<title>Lecture 22: Dynamic graphs: exploring a changing ring (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 22</span>
+    <h1>Dynamic graphs: exploring a changing ring</h1>
+    <p class="course-title-meta">An adversary that removes edges</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Dynamic graphs: edges change every round, but every snapshot stays connected (1-interval connectivity)</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Other parameters"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 21</span>
+    <h2>Dispersion in a static graph</h2>
+    <ul>
+        <li>Every algorithm so far assumed the graph never changes.</li>
+        <li>Wireless and mobile networks change all the time.</li>
+        <li>Today: an adversary that removes edges, and the simplest graph, a ring.</li>
+    </ul>
+</section>
+<section id="why-dynamic" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Networks that change</h2>
+    <ul>
+        <li>Links appear and disappear in mobile and wireless networks.</li>
+        <li>In the model, an adversary chooses the edges in each round.</li>
+        <li>Without a constraint the adversary could isolate the agent forever.</li>
+    </ul>
+</section>
+<section id="a-dynamic" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>1-interval connectivity</h2>
+    <ul>
+        <li>A dynamic graph is a sequence G₁, G₂, ... on one node set.</li>
+        <li>1-interval connected: every snapshot is connected. Temporal connectivity is weaker.</li>
+        <li>Static graphs are the strongest assumption on the dynamics axis.</li>
+    </ul>
+</section>
+<section id="dyn-ring" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Exploring a 1-interval connected ring</h2>
+    <ul>
+        <li>A ring from which the adversary may remove one edge in each round.</li>
+        <li>Agents must visit every node. How many agents are needed?</li>
+    </ul>
+</section>
+<section id="dyn-ring-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Why one agent fails, and how two succeed</h2>
+    <ul>
+        <li>One agent: the adversary always removes the edge in front of it.</li>
+        <li>Two agents moving in opposite directions: only one of them can be blocked at a time.</li>
+        <li>Mobility Matters: two agents with a known bound N on n explore in 3N − 6 rounds.</li>
+    </ul>
+</section>
+<section id="dyn-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Counting blocked rounds, and beyond rings</h2>
+    <ul>
+        <li>Count the rounds in which each agent is blocked; at most one is blocked per round.</li>
+        <li>Any graph that stays connected at every step: 2m − n + 1 silent agents explore it.</li>
+        <li>Some graphs with n nodes and m edges need m − n + 1 agents, even with a central offline scheduler.</li>
+        <li>Dispersion is impossible on 1-interval connected graphs with only local communication.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Other parameters"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <ul>
+        <li>Solvability (one agent cannot), then another parameter: the number of agents.</li>
+        <li>Time: 3N − 6 rounds for two agents on a ring.</li>
+        <li>Next lecture: a network with a hostile node.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>1-interval connectivity: every snapshot connected.</li>
+        <li>One agent cannot explore a dynamic ring; two can, in 3N − 6 rounds.</li>
+        <li>Team size becomes the measure.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/dynamic-exploration/">Exploration of dynamic graphs</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/dynamic/">Dispersion, dynamic graphs</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

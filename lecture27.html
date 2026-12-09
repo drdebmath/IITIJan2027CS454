@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 27 outline: Distinct speeds: patrolling">
+<title>Lecture 27: Distinct speeds: patrolling (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 27</span>
+    <h1>Distinct speeds: patrolling</h1>
+    <p class="course-title-meta">Keep every point of a fence visited</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Distinct speeds: robots with different maximum speeds</p>
+    <p class="course-title-meta">Builds on: Search in a known continuous domain (Lecture 25)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time, Other parameters"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 26</span>
+    <h2>Evacuation with identical robots</h2>
+    <ul>
+        <li>All robots so far had the same speed.</li>
+        <li>Patrolling never ends: robots move forever to keep watch.</li>
+        <li>Today: robots with different speeds.</li>
+    </ul>
+</section>
+<section id="why-patrol" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Watching a fence</h2>
+    <ul>
+        <li>Boundary surveillance: no point of a fence should stay unvisited for long.</li>
+        <li>The task never terminates: the measure is the worst gap between visits.</li>
+        <li>Posed for agents with distinct speeds at ESA 2011.</li>
+    </ul>
+</section>
+<section id="a-speeds" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Distinct speeds</h2>
+    <ul>
+        <li>k robots with maximum speeds v₁, ..., v_k.</li>
+        <li>With equal speeds, spreading the robots evenly is natural; with distinct speeds it is not obvious.</li>
+        <li>Speeds are an axis of the search model in Mobility Matters.</li>
+    </ul>
+</section>
+<section id="patrolling" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Patrolling a segment</h2>
+    <ul>
+        <li>k robots move forever along a segment (an open fence).</li>
+        <li>Idle time: the longest interval during which some point is not visited.</li>
+        <li>Minimise the idle time.</li>
+    </ul>
+</section>
+<section id="partition" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Partition the fence</h2>
+    <ul>
+        <li>Give each robot a piece proportional to its speed, and let it sweep back and forth.</li>
+        <li>Simple and natural: the partition strategy.</li>
+    </ul>
+</section>
+<section id="partition-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Is partitioning optimal?</h2>
+    <ul>
+        <li>Mobility Matters: partitioning is optimal for 2 and 3 robots; for some larger teams, other schedules do better.</li>
+        <li>Optimal schedules can patrol a segment almost, but never quite, twice as long.</li>
+        <li>On a circle where robots move in one direction, the cyclic strategy is optimal for up to four robots.</li>
+        <li>For larger teams on such a circle, the cyclic strategy can miss the optimum by more than any constant factor.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time, Other parameters"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <ul>
+        <li>Time (idle time) and another parameter, the speeds.</li>
+        <li>Graphs with unreliable patrollers: idle time between (f + 1)|E|/k and (f + 1)·CPT(G)/k, and computing it is NP-hard.</li>
+        <li>Next lecture: the fourth model, programmable matter.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Patrolling minimises idle time, forever.</li>
+        <li>Partitioning by speed is optimal for 2 and 3 robots; some larger teams do better with other schedules.</li>
+        <li>Distinct speeds make even a segment hard.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/patrolling/">Patrolling</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/patrolling/segment/">Open fence, distinct speeds</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

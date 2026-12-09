@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 16 outline: Opacity: mutual visibility">
+<title>Lecture 16: Opacity: mutual visibility (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 3 · Lecture 16</span>
+    <h1>Opacity: mutual visibility</h1>
+    <p class="course-title-meta">Robots that hide each other, and lights that help</p>
+    <p class="course-assumption"><b>Assumption added:</b> Opaque robots: a robot hides the robots behind it on a line of sight</p>
+    <p class="course-title-meta">Builds on: Lights (LUMI) (Lecture 4), Full synchrony (FSYNC) (Lecture 2), Non-rigid moves (Lecture 15)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory, Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 15</span>
+    <h2>The weakest robots form a circle</h2>
+    <ul>
+        <li>So far every robot saw every other robot.</li>
+        <li>Real robots are bodies: they block lines of sight.</li>
+        <li>Today: opaque robots, and lights from Lecture 4 to cope.</li>
+    </ul>
+</section>
+<section id="why-opacity" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>When robots block the view</h2>
+    <ul>
+        <li>Three collinear robots: the middle one hides the outer two from each other.</li>
+        <li>Every algorithm that needs a full snapshot breaks.</li>
+        <li>So first make everyone visible to everyone.</li>
+    </ul>
+</section>
+<section id="a-opacity" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Opaque and fat robots</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Opaque point robots hide the robots behind them on the same line of sight.</li>
+        <li>Fat robots: unit discs that block both view and motion.</li>
+        <li>Default so far: transparent points.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-opaque-figure" viewBox="0 0 900 280" role="img" aria-label="Three robots a, b and c on one straight line, with b in the middle. Robot a sees b and robot c sees b, but b blocks the line of sight, so a and c do not see each other." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Three robots on one line</text>
+  <line x1="180" y1="150" x2="720" y2="150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+  <circle cx="180" cy="150" r="22" style="fill:var(--course-surface)"/><circle cx="180" cy="150" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="450" cy="150" r="22" style="fill:var(--course-surface)"/><circle cx="450" cy="150" r="22" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="720" cy="150" r="22" style="fill:var(--course-surface)"/><circle cx="720" cy="150" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <text x="180" y="205" font-size="18" text-anchor="middle" font-weight="600" >a</text>
+  <text x="450" y="205" font-size="18" text-anchor="middle" font-weight="600" >b</text>
+  <text x="720" y="205" font-size="18" text-anchor="middle" font-weight="600" >c</text>
+  <line x1="200" y1="75" x2="430" y2="75" stroke="currentColor" stroke-width="2"/>
+  <line x1="470" y1="75" x2="700" y2="75" stroke="currentColor" stroke-width="2"/>
+  <text x="315" y="62" font-size="16" text-anchor="middle" font-weight="400" >a sees b</text>
+  <text x="585" y="62" font-size="16" text-anchor="middle" font-weight="400" >c sees b</text>
+  <text x="450" y="255" font-size="17" text-anchor="middle" font-weight="400" >b blocks the line of sight: a and c do not see each other</text>
+</svg></div>
+    </div>
+</section>
+<section id="mutual-visibility" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Mutual visibility</h2>
+    <ul>
+        <li>n opaque robots at distinct points.</li>
+        <li>Reach a configuration with no three collinear robots, so everyone sees everyone, without collisions.</li>
+    </ul>
+</section>
+<section id="mv-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Move to the convex hull, coordinated by colours</h2>
+    <ul>
+        <li>Robots inside the hull move out towards its boundary; corners and sides behave differently.</li>
+        <li>A light announces a robot's role and phase, so robots that cannot see everything still avoid conflicts.</li>
+        <li>Mobility Matters: opaque luminous robots reach mutual visibility in rigid SSYNC with 2 colours, which is optimal.</li>
+    </ul>
+</section>
+<section id="mv-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>No new collinearity, and a trade-off</h2>
+    <ul>
+        <li>Invariant: no move creates a new collinearity or a collision.</li>
+        <li>Non-rigid SSYNC: 2 colours suffice, optimal; rigid ASYNC: 2 colours suffice, optimal.</li>
+        <li>Time: O(1) epochs are achievable in rigid ASYNC with 47 colours: more memory buys speed.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory, Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Memory (number of colours) first, then time, and the trade-off between them.</li>
+        <li>Open: non-rigid ASYNC without agreement on an axis.</li>
+        <li>Next lecture: robots that see only nearby robots.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Opaque robots hide each other; mutual visibility removes collinearities.</li>
+        <li>Two colours suffice and are optimal in several schedulers.</li>
+        <li>More colours buy constant time.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/mutual-visibility/">Mutual visibility</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/mutual-visibility/lights-async-time/">Lights, ASYNC, rigid</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 26 outline: Communication in search: evacuation">
+<title>Lecture 26: Communication in search: evacuation (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 26</span>
+    <h1>Communication in search: evacuation</h1>
+    <p class="course-title-meta">Getting every robot out through an unknown exit</p>
+    <p class="course-assumption"><b>Assumption added:</b> Communication in search: several robots talk face-to-face or wirelessly</p>
+    <p class="course-title-meta">Builds on: Search in a known continuous domain (Lecture 25)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 25</span>
+    <h2>One robot, ratio 9</h2>
+    <ul>
+        <li>One robot finds a target on a line with ratio 9.</li>
+        <li>With several robots, what they can tell each other changes the answer.</li>
+        <li>Today: evacuation, where the last robot counts.</li>
+    </ul>
+</section>
+<section id="why-evac" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Everybody out</h2>
+    <ul>
+        <li>Search ends when the first robot finds the target; evacuation when the last robot reaches the exit.</li>
+        <li>Robots must spread out to find the exit fast.</li>
+        <li>They must also stay close enough to reach the exit soon after one of them finds it.</li>
+        <li>Posed for a disk by Czyzowicz et al. at DISC 2014.</li>
+    </ul>
+</section>
+<section id="a-search-comm" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Face-to-face or wireless</h2>
+    <ul>
+        <li>Face-to-face: robots exchange information only when they meet.</li>
+        <li>Wireless: a message reaches every robot instantly.</li>
+        <li>Variants with communication in one direction: one robot can only send, the other can only receive.</li>
+    </ul>
+</section>
+<section id="evac-disk" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Evacuating two robots from a disk</h2>
+    <ul>
+        <li>Two robots start at the centre of a unit disk.</li>
+        <li>The exit is at an unknown point of the boundary.</li>
+        <li>Minimise the time until both reach the exit, over all exit positions.</li>
+    </ul>
+</section>
+<section id="evac-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Split, search the boundary, call the other robot</h2>
+    <ul>
+        <li>Both robots go to the same boundary point and search it in opposite directions.</li>
+        <li>Wireless: the finder calls; the other robot goes straight to the exit along a chord.</li>
+        <li>Face-to-face: the finder must chase the other robot to tell it.</li>
+    </ul>
+</section>
+<section id="evac-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>The wireless optimum and the face-to-face gap</h2>
+    <ul>
+        <li>Worst case: the exit is found just as the robots are as far apart as the strategy allows.</li>
+        <li>Mobility Matters: two wireless robots evacuate the unit disk in exactly 1 + 2π/3 + √3 ≈ 4.826.</li>
+        <li>Face-to-face: between about 5.255 and about 5.6234, a gap open since 2019.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Time, as exact constants, and the price of weaker communication.</li>
+        <li>On a line: face-to-face robots evacuate with ratio exactly 9 (extra robots do not help); wireless ratio 3.</li>
+        <li>Next lecture: robots that patrol forever, with different speeds.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Evacuation ends when the last robot exits.</li>
+        <li>Two wireless robots: exactly 1 + 2π/3 + √3.</li>
+        <li>Face-to-face: a gap open since 2019.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/evacuation/">Evacuation</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/evacuation/disk-two-wireless/">Two wireless robots, disk</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/evacuation/disk-two-f2f/">Two face-to-face robots, disk</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 21 outline: Rooted starts: dispersion">
+<title>Lecture 21: Rooted starts: dispersion (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 21</span>
+    <h1>Rooted starts: dispersion</h1>
+    <p class="course-title-meta">k agents spread out so that each has its own node</p>
+    <p class="course-assumption"><b>Assumption added:</b> Rooted start: k ≤ n labelled agents start together on one node</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6), Identifiers (Lecture 10), Local communication (Lecture 12)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time, Memory"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 20</span>
+    <h2>Markers recognise nodes</h2>
+    <ul>
+        <li>A pebble lets one agent recognise nodes.</li>
+        <li>In a team, an agent that stays at a node is a marker for the others.</li>
+        <li>Today: dispersion, collaborative exploration with as many agents as nodes.</li>
+    </ul>
+</section>
+<section id="why-dispersion" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>One agent per node</h2>
+    <ul>
+        <li>Agents that must each serve a node, or start a graph computation from every node.</li>
+        <li>Dispersing first is the standard opening move for computing graph structures with agents.</li>
+        <li>Dispersion was posed in 2018, relating it to collaborative exploration with n agents.</li>
+    </ul>
+</section>
+<section id="a-rooted" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>A rooted start</h2>
+    <ul>
+        <li>Initial configuration: arbitrary, rooted (all on one node) or dispersed.</li>
+        <li>Today: rooted, with k ≤ n agents with distinct labels and local communication.</li>
+        <li>Why: one starting point means a single traversal suffices.</li>
+    </ul>
+</section>
+<section id="dispersion" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Dispersion</h2>
+    <ul>
+        <li>k ≤ n agents on an anonymous n node graph.</li>
+        <li>Reach a configuration in which every node hosts at most one agent, and stay.</li>
+        <li>Measures: rounds and bits per agent.</li>
+    </ul>
+</section>
+<section id="rooted-dfs" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Depth-first search that leaves an agent behind</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>The group performs a DFS from the root.</li>
+        <li>At each newly discovered node, the agent with the smallest label settles there.</li>
+        <li>Settled agents mark their nodes, so the DFS recognises visited nodes.</li>
+    </ul></div>
+    <div><figure class="course-stepper" data-course-stepper>
+<svg class="course-figure cs454-dispersion-figure" viewBox="0 0 900 370" role="img" aria-label="Step-through figure of six agents dispersing on a tree of six nodes by depth-first search from the root. In each step the moving group reaches a new node and the agent with the smallest label among them settles there, until every node holds exactly one agent." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Rooted dispersion by depth-first search</text>
+  <g data-step="0">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <rect x="480" y="36" width="96" height="28" rx="8" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="528" y="56" font-size="15" text-anchor="middle" font-weight="400" >5 moving</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >all 6 agents start at the root; the agent with the smallest label settles there</text>
+  </g>
+  <g data-step="1">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="280" y="176" font-size="16" text-anchor="middle" font-weight="600" >a2</text>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <rect x="310" y="136" width="96" height="28" rx="8" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="358" y="156" font-size="15" text-anchor="middle" font-weight="400" >4 moving</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >the group moves to a new node; one more agent settles</text>
+  </g>
+  <g data-step="2">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="280" y="176" font-size="16" text-anchor="middle" font-weight="600" >a2</text>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="190" y="286" font-size="16" text-anchor="middle" font-weight="600" >a3</text>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <rect x="220" y="246" width="96" height="28" rx="8" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="268" y="266" font-size="15" text-anchor="middle" font-weight="400" >3 moving</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >depth first: go deeper; another agent settles</text>
+  </g>
+  <g data-step="3">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="280" y="176" font-size="16" text-anchor="middle" font-weight="600" >a2</text>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="190" y="286" font-size="16" text-anchor="middle" font-weight="600" >a3</text>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="370" y="286" font-size="16" text-anchor="middle" font-weight="600" >a4</text>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <rect x="400" y="246" width="96" height="28" rx="8" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="448" y="266" font-size="15" text-anchor="middle" font-weight="400" >2 moving</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >back up one edge, then down to the next new node</text>
+  </g>
+  <g data-step="4">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="280" y="176" font-size="16" text-anchor="middle" font-weight="600" >a2</text>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="620" y="176" font-size="16" text-anchor="middle" font-weight="600" >a5</text>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="190" y="286" font-size="16" text-anchor="middle" font-weight="600" >a3</text>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="370" y="286" font-size="16" text-anchor="middle" font-weight="600" >a4</text>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(120,120,130,0.15)" stroke="currentColor" stroke-width="2"/>
+  <rect x="650" y="136" width="96" height="28" rx="8" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="698" y="156" font-size="15" text-anchor="middle" font-weight="400" >1 moving</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >back to the root, then into the other subtree</text>
+  </g>
+  <g data-step="5">
+  <line x1="450" y1="70" x2="280" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="450" y1="70" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="190" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="280" y1="170" x2="370" y2="280" stroke="currentColor" stroke-width="2"/>
+  <line x1="620" y1="170" x2="620" y2="280" stroke="currentColor" stroke-width="2"/>
+  <circle cx="450" cy="70" r="24" style="fill:var(--course-surface)"/><circle cx="450" cy="70" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="76" font-size="16" text-anchor="middle" font-weight="600" >a1</text>
+  <circle cx="280" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="280" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="280" y="176" font-size="16" text-anchor="middle" font-weight="600" >a2</text>
+  <circle cx="620" cy="170" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="620" y="176" font-size="16" text-anchor="middle" font-weight="600" >a5</text>
+  <circle cx="190" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="190" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="190" y="286" font-size="16" text-anchor="middle" font-weight="600" >a3</text>
+  <circle cx="370" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="370" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="370" y="286" font-size="16" text-anchor="middle" font-weight="600" >a4</text>
+  <circle cx="620" cy="280" r="24" style="fill:var(--course-surface)"/><circle cx="620" cy="280" r="24" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="620" y="286" font-size="16" text-anchor="middle" font-weight="600" >a6</text>
+  <text x="450" y="350" font-size="17" text-anchor="middle" font-weight="400" >every node now holds exactly one agent</text>
+  </g>
+</svg>
+</figure></div>
+    </div>
+</section>
+<section id="dispersion-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Linear time is achievable</h2>
+    <ul>
+        <li>Each DFS step either settles an agent or backtracks along a tree edge.</li>
+        <li>Lower bound: for every k, a path with all k agents at one end needs Ω(k) rounds.</li>
+        <li>Mobility Matters: O(k) rounds with O(log(k + Δ)) bits (Kshemkalyani et al., 2025), which is optimal in time.</li>
+    </ul>
+</section>
+<section id="sim-dispersion" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Rooted dispersion in the simulator</h2>
+    <iframe class="course-sim" data-sim="CCMModel/?embed&amp;loop=1&amp;algorithm=rooted&amp;family=random&amp;nodes=14&amp;agents=14&amp;seed=7" title="Rooted dispersion in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">Agents that start together at one node of an unknown graph spread out until every agent has a node of its own. <a href="https://debasishpattanayak.com/CCMModel/?algorithm=rooted&amp;family=random&amp;nodes=14&amp;agents=14&amp;seed=7" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Time, Memory"><span class="">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Time first (settled at Θ(k)), now memory.</li>
+        <li>Open: is O(k) time possible with O(log k) bits, independent of Δ?</li>
+        <li>Next lecture: graphs that change while agents move.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Dispersion: one agent per node.</li>
+        <li>From a rooted start, a DFS that leaves one agent per new node solves it.</li>
+        <li>Θ(k) rounds is achievable with O(log(k + Δ)) bits; whether O(log k) bits suffice is open.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/">Dispersion</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/dispersion/rooted/">Rooted dispersion</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/exploration-to-dispersion/">From exploration to dispersion</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

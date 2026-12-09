@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 10 outline: Identifiers: rendezvous of two agents">
+<title>Lecture 10: Identifiers: rendezvous of two agents (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 2 · Lecture 10</span>
+    <h1>Identifiers: rendezvous of two agents</h1>
+    <p class="course-title-meta">Labels break symmetry on graphs</p>
+    <p class="course-assumption"><b>Assumption added:</b> Identifiers: agents carry distinct labels</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 9</span>
+    <h2>Coins break symmetry</h2>
+    <ul>
+        <li>In the plane, randomness separated co-located robots.</li>
+        <li>On graphs, the classical deterministic alternative is a label: a distinct integer per agent.</li>
+        <li>Today: two agents that must meet in an unknown graph.</li>
+    </ul>
+</section>
+<section id="why-rv-graph" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Two agents in a network must meet</h2>
+    <ul>
+        <li>To exchange data, to merge maps, or to coordinate a later task.</li>
+        <li>Neither knows the graph or where the other is.</li>
+        <li>Rendezvous on graphs is the oldest coordination problem for agents.</li>
+    </ul>
+</section>
+<section id="why-ids" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Identical agents may never meet</h2>
+    <ul>
+        <li>Two identical agents at symmetric positions that start at the same time move symmetrically.</li>
+        <li>For example, on an oriented ring, opposite agents running the same algorithm stay opposite.</li>
+        <li>Something must differ: labels, a start delay, or the positions.</li>
+    </ul>
+</section>
+<section id="a-ids" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Distinct labels</h2>
+    <ul>
+        <li>Each agent has a distinct positive integer label; λ denotes the smaller of the two labels.</li>
+        <li>Anonymous: no labels. Homonymous: labels may repeat. Labelled: all distinct.</li>
+        <li>Agents run the same algorithm, with the label as input.</li>
+    </ul>
+</section>
+<section id="rv-graph" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Rendezvous of labelled agents</h2>
+    <ul>
+        <li>Two agents start at different nodes of an unknown connected port-labelled graph.</li>
+        <li>Synchronous: they must be at the same node in the same round.</li>
+        <li>Cost: number of rounds, as a function of n and the labels.</li>
+    </ul>
+</section>
+<section id="rv-label-schedule" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Turn the label into a schedule</h2>
+    <ul>
+        <li>Write the label in binary; each bit decides a block: explore, or wait.</li>
+        <li>Make sure the two schedules differ in some block in which one agent waits while the other explores.</li>
+        <li>Exploration needs a procedure that covers the graph: on trees a full traversal, in general graphs exploration sequences.</li>
+    </ul>
+</section>
+<section id="rv-trees" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Why the agents meet, and how fast</h2>
+    <ul>
+        <li>Correctness: in the differing block one agent sits still while the other visits every node.</li>
+        <li>Trees: O(n + log λ) rounds, even with arbitrary delay; no algorithm is faster on all trees with n nodes.</li>
+        <li>Arbitrary graphs: polynomial in n and log λ; Mobility Matters records the gap between the bounds.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability with labels, then time: optimal on trees, a remaining gap on general graphs.</li>
+        <li>Rendezvous with a static partner is treasure hunt (Lecture 7).</li>
+        <li>Next lecture: drop the labels again and count memory.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Identical agents at symmetric positions may never meet.</li>
+        <li>Distinct labels turn into schedules of exploring and waiting.</li>
+        <li>On trees, rendezvous takes O(n + log λ) rounds, optimally.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/rendezvous/">Rendezvous</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/rendezvous/labelled-trees/">Labelled agents in trees</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/gathering-across-models/">Meeting at one place</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

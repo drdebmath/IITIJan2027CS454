@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 7 outline: Knowledge: exploring with stop">
+<title>Lecture 7: Knowledge: exploring with stop (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 1 · Lecture 7</span>
+    <h1>Knowledge: exploring with stop</h1>
+    <p class="course-title-meta">What a bound on the size of the graph buys</p>
+    <p class="course-assumption"><b>Assumption added:</b> Knowledge of n: the agent knows an upper bound on n; the graph is arbitrary</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 6</span>
+    <h2>Trees with Θ(log Δ) bits</h2>
+    <ul>
+        <li>On trees the next port walk explores perpetually.</li>
+        <li>On arbitrary graphs an agent cannot recognise where it has been.</li>
+        <li>And to stop, it must be sure that it has seen everything.</li>
+    </ul>
+</section>
+<section id="why-stop" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Why stopping matters</h2>
+    <ul>
+        <li>An agent that never stops cannot report, return, or start the next task.</li>
+        <li>Exploration with stop: visit every node, then halt.</li>
+        <li>Treasure hunt asks for less: reach one unknown node, at a cost depending on its distance.</li>
+    </ul>
+</section>
+<section id="why-knowledge" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Without knowledge, the agent cannot stop</h2>
+    <ul>
+        <li>If two graphs look the same to the agent up to some time, it acts the same in both.</li>
+        <li>Attach unexplored nodes to a graph where they are never seen: the agent cannot tell.</li>
+        <li>Mobility Matters: without a bound on n and without a way to mark a node, an agent can never be sure it has seen everything.</li>
+    </ul>
+</section>
+<section id="a-knowledge-n" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>A known upper bound on n</h2>
+    <ul>
+        <li>By default agents know nothing about n, m, Δ, D or the number of agents.</li>
+        <li>A result says what it assumes: a bound on n, a map, or a sense of direction.</li>
+        <li>Today: the agent knows an upper bound on n.</li>
+    </ul>
+</section>
+<section id="explore-stop" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Exploration with stop in an arbitrary graph</h2>
+    <ul>
+        <li>One agent, anonymous graph, upper bound on n known.</li>
+        <li>Visit every node and stop. Count memory (bits) and time (moves).</li>
+    </ul>
+</section>
+<section id="ues" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Follow a universal exploration sequence</h2>
+    <ul>
+        <li>A sequence of port offsets that, followed from any start, visits every node of every graph up to size n.</li>
+        <li>The agent follows it step by step, then stops.</li>
+        <li>Reingold: such sequences can be computed in logarithmic space, so an agent with O(log n) bits explores and stops in polynomial time.</li>
+    </ul>
+</section>
+<section id="random-walk" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Universality, and random walks</h2>
+    <ul>
+        <li>Correctness: universality of the sequence for all graphs of size at most the bound.</li>
+        <li>A random walk covers any graph in expected 2m(n − 1) steps.</li>
+        <li>With a step counter and a bound on n, it stops after exploring, with good probability.</li>
+    </ul>
+</section>
+<section id="sim-treasure" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Treasure hunt by exploration sequences in the simulator</h2>
+    <iframe class="course-sim" data-sim="MobileAutomata/treasure/?embed=1&amp;autoplay=1&amp;loop=1" title="Treasure hunt by exploration sequences in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">One agent with no map follows exploration sequences of doubling length through the port numbers until it reaches the treasure. <a href="https://debasishpattanayak.com/MobileAutomata/treasure/" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory, Time"><span class="is-focus">Solvability</span><i>→</i><span class="is-focus">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability: knowing a bound on n makes stopping possible.</li>
+        <li>Memory: O(log n) bits; time: polynomial, with a large exponent.</li>
+        <li>Module 2 next: coordination, starting with symmetry in the plane.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Without a bound on n or a marker, exploration with stop is impossible.</li>
+        <li>With a bound on n, universal exploration sequences give an agent with O(log n) bits that explores and stops.</li>
+        <li>A random walk covers a graph in expected 2m(n − 1) steps.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/exploration/stop/">Exploration with stop</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/exploration/known-n/">Known n</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/treasure-hunt/">Treasure hunt</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/finding-your-way/">Finding your way</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

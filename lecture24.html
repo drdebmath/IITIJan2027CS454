@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 24 outline: Intruders: network decontamination">
+<title>Lecture 24: Intruders: network decontamination (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 4 · Lecture 24</span>
+    <h1>Intruders: network decontamination</h1>
+    <p class="course-title-meta">Clean a network that recontaminates</p>
+    <p class="course-assumption"><b>Assumption added:</b> Recontamination: contamination spreads back to unguarded nodes, like an invisible, arbitrarily fast intruder</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Other parameters"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 23</span>
+    <h2>A hostile node that stays put</h2>
+    <ul>
+        <li>The black hole is static.</li>
+        <li>An intruder moves, invisibly and arbitrarily fast.</li>
+        <li>Today: clean the network so that no intruder can survive.</li>
+    </ul>
+</section>
+<section id="why-decon" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Capturing an intruder</h2>
+    <ul>
+        <li>A virus or an intruder hides in a network and moves faster than the agents.</li>
+        <li>Cleaning every node is equivalent to capturing it.</li>
+        <li>The measure is the number of agents.</li>
+    </ul>
+</section>
+<section id="a-intruder" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Recontamination</h2>
+    <ul>
+        <li>All nodes start contaminated; a visited node becomes clean.</li>
+        <li>A clean node with a contaminated neighbour and no agent on it becomes contaminated again.</li>
+        <li>Agents start at a home base; the clean part must stay connected.</li>
+    </ul>
+</section>
+<section id="decon-trees" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Decontaminating a tree</h2>
+    <ul>
+        <li>A tree, agents at a home base.</li>
+        <li>Find the minimum number of agents and a strategy that cleans every node.</li>
+    </ul>
+</section>
+<section id="decon-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Guard the frontier, clean subtrees in order</h2>
+    <ul>
+        <li>Monotone strategy: a clean node is never recontaminated.</li>
+        <li>Keep a guard on every clean node that still has a contaminated neighbour.</li>
+        <li>Clean the subtrees of a node in an order that keeps the number of guards small (computed from the leaves upwards).</li>
+    </ul>
+</section>
+<section id="decon-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>The clean part only grows</h2>
+    <ul>
+        <li>Correctness: the frontier stays guarded, so the clean part only grows.</li>
+        <li>Mobility Matters: on trees, the minimum team and a strategy are computed in linear time.</li>
+        <li>A hypercube with n nodes needs Θ(n / √log n) agents, matching its pathwidth.</li>
+        <li>In unknown graphs, monotone cleaning costs a factor Θ(n / log n) in agents over the optimum.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Other parameters"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <ul>
+        <li>Another parameter: the number of agents, with moves and time secondary.</li>
+        <li>Black hole search (a hostile node) and decontamination (a hostile intruder) both count agents.</li>
+        <li>Next lecture: a new model, continuous search.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Contamination spreads back to unguarded nodes.</li>
+        <li>Monotone strategies guard the frontier.</li>
+        <li>On trees, the optimal team is computed in linear time.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/decontamination/">Network decontamination</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/decontamination/trees/">Trees</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

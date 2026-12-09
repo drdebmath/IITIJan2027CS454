@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 2 outline: Synchrony: gathering under FSYNC">
+<title>Lecture 2: Synchrony: gathering under FSYNC (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 1 · Lecture 2</span>
+    <h1>Synchrony: gathering under FSYNC</h1>
+    <p class="course-title-meta">What a fully synchronous scheduler buys</p>
+    <p class="course-assumption"><b>Assumption added:</b> Full synchrony (FSYNC): every robot acts in every round</p>
+    <p class="course-title-meta">Builds on: The baseline robot model (Lecture 1)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 1</span>
+    <h2>Converging is not meeting</h2>
+    <ul>
+        <li>Moving to the centre of gravity brings robots arbitrarily close.</li>
+        <li>Gathering asks more: all robots at one point in finite time, and staying there.</li>
+        <li>Without further assumptions, oblivious robots cannot gather; today we add synchrony.</li>
+    </ul>
+</section>
+<section id="why-schedulers" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Who decides when a robot acts?</h2>
+    <ul>
+        <li>A scheduler, thought of as an adversary, decides when each robot looks, computes and moves.</li>
+        <li>Fairness: every robot is activated infinitely often.</li>
+        <li>The weaker the scheduler assumption, the more executions an algorithm must survive.</li>
+    </ul>
+</section>
+<section id="a-fsync" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Three schedulers</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>FSYNC: all robots act in every round, in lockstep.</li>
+        <li>SSYNC: in each round an arbitrary non-empty subset acts, atomically.</li>
+        <li>ASYNC: cycles have arbitrary lengths; a robot may look while others are moving.</li>
+        <li>Time is counted in rounds (FSYNC, SSYNC) or epochs (ASYNC: intervals in which every robot completes a cycle).</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-sched-figure" viewBox="0 0 900 430" role="img" aria-label="Three time lines of three robots each. FSYNC: every robot runs one cycle in every round, aligned. SSYNC: rounds are aligned, but in each round only some robots act. ASYNC: cycles have different lengths and start at different times. Each bar is one Look-Compute-Move cycle of one robot." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Three robots, one time line per scheduler</text>
+  <text x="10" y="120" font-size="18" text-anchor="start" font-weight="600" >FSYNC</text>
+  <text x="10" y="144" font-size="15" text-anchor="start" font-weight="400" >all robots, every round</text>
+  <line x1="200" y1="101" x2="890" y2="101" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="127" x2="890" y2="127" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="153" x2="890" y2="153" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <rect x="205" y="92" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="205" y="118" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="205" y="144" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="375" y="92" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="375" y="118" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="375" y="144" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="545" y="92" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="545" y="118" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="545" y="144" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="715" y="92" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="715" y="118" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="715" y="144" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="10" y="230" font-size="18" text-anchor="start" font-weight="600" >SSYNC</text>
+  <text x="10" y="254" font-size="15" text-anchor="start" font-weight="400" >some robots, each round</text>
+  <line x1="200" y1="211" x2="890" y2="211" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="237" x2="890" y2="237" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="263" x2="890" y2="263" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <rect x="205" y="202" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="205" y="228" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="205" y="254" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="375" y="202" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="375" y="254" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="545" y="228" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="545" y="254" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="715" y="202" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="715" y="228" width="150" height="18" rx="4" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="10" y="340" font-size="18" text-anchor="start" font-weight="600" >ASYNC</text>
+  <text x="10" y="364" font-size="15" text-anchor="start" font-weight="400" >cycles of any length</text>
+  <line x1="200" y1="321" x2="890" y2="321" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="347" x2="890" y2="347" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="373" x2="890" y2="373" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+  <rect x="205" y="312" width="135" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="410" y="312" width="250" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="720" y="312" width="150" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="240" y="338" width="310" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="590" y="338" width="50" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="680" y="338" width="205" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="200" y="364" width="70" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="330" y="364" width="170" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="550" y="364" width="280" height="18" rx="4" fill="rgba(234,88,12,0.22)" stroke="currentColor" stroke-width="1.5"/>
+  <text x="545" y="410" font-size="16" text-anchor="middle" font-weight="400" >each bar is one Look-Compute-Move cycle of one robot</text>
+</svg></div>
+    </div>
+</section>
+<section id="why-fsync" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Gathering fails without synchrony</h2>
+    <ul>
+        <li>Without multiplicity detection, deterministic oblivious robots cannot gather, for any n ≥ 2, in SSYNC or ASYNC (Prencipe).</li>
+        <li>An algorithm for ASYNC also works in SSYNC and FSYNC; an impossibility moves the other way.</li>
+        <li>So the first thing to try is the strongest scheduler: FSYNC.</li>
+    </ul>
+</section>
+<section id="gathering" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Gathering</h2>
+    <ul>
+        <li>n robots start at distinct points.</li>
+        <li>All of them must reach one common point in finite time and stay there.</li>
+        <li>The robots choose the point themselves.</li>
+        <li>For n = 2 the problem is called rendezvous.</li>
+    </ul>
+</section>
+<section id="gather-fsync" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Centre of gravity, in lockstep</h2>
+    <ul>
+        <li>In FSYNC all robots see the same configuration at the same time.</li>
+        <li>They all compute the same centre of gravity: with rigid moves they meet in one round.</li>
+        <li>With non-rigid moves robots can meet early; Balabonski et al. adapt the centre of gravity rule so that early meetings do no harm.</li>
+    </ul>
+</section>
+<section id="gather-fsync-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Same snapshot, same destination</h2>
+    <ul>
+        <li>Same snapshot, same rule: no robot is ever surprised by another robot's stale view.</li>
+        <li>Non-rigid moves: each active robot moves at least a fixed distance δ or reaches its target; show the configuration shrinks by a fixed amount (proof idea).</li>
+        <li>Mobility Matters: oblivious, disoriented robots gather under FSYNC from distinct points, without multiplicity detection, even with non-rigid moves; the proof is certified in the Coq proof assistant.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability: synchrony turns an impossible task into a solvable one.</li>
+        <li>Lesson: the scheduler is an assumption with three levels: ASYNC, SSYNC and FSYNC.</li>
+        <li>Next lecture: keep ASYNC, and instead let robots see whether a point holds several robots.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Schedulers FSYNC, SSYNC and ASYNC; rounds and epochs.</li>
+        <li>Without multiplicity detection, gathering is impossible in SSYNC and ASYNC.</li>
+        <li>Under FSYNC, the centre of gravity idea gathers oblivious robots.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/">Gathering</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/fsync/">FSYNC, no multiplicity detection</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/no-multiplicity/">No multiplicity detection, SSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/weak-robots/">Weak robots in the plane</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

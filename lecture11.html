@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 11 outline: Anonymous agents: rendezvous with little memory">
+<title>Lecture 11: Anonymous agents: rendezvous with little memory (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 2 · Lecture 11</span>
+    <h1>Anonymous agents: rendezvous with little memory</h1>
+    <p class="course-title-meta">Identical agents that start asymmetrically</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Asymmetric starts: no labels; the start positions are asymmetric, or one agent starts later</p>
+    <p class="course-title-meta">Builds on: Agents on graphs (Lecture 6), Identifiers (Lecture 10)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 10</span>
+    <h2>Labels give a schedule</h2>
+    <ul>
+        <li>Labelled agents meet; on trees, optimally fast.</li>
+        <li>Labels cost memory too: the agent must store and read its label.</li>
+        <li>Today: identical agents, and the memory they need.</li>
+    </ul>
+</section>
+<section id="why-anonymous" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Identical, cheap agents</h2>
+    <ul>
+        <li>Cheap agents built in bulk may have no identifiers at all.</li>
+        <li>Then only the graph and the start can break symmetry.</li>
+        <li>The question moves down the hierarchy: how little memory suffices?</li>
+    </ul>
+</section>
+<section id="a-asymmetric-start" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Asymmetric positions or a delay</h2>
+    <ul>
+        <li>Remove the labels (back to anonymous agents).</li>
+        <li>Assume instead that the two start nodes are not symmetric in the graph, or that the start is delayed long enough.</li>
+        <li>Why: with symmetric positions and a simultaneous start, identical agents never meet (Lecture 10).</li>
+    </ul>
+</section>
+<section id="rv-anon" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Rendezvous of identical agents</h2>
+    <ul>
+        <li>Two identical deterministic agents in an unknown graph.</li>
+        <li>Which start pairs allow rendezvous, and how many bits of memory does it take?</li>
+    </ul>
+</section>
+<section id="rv-anon-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Let the graph supply the label</h2>
+    <ul>
+        <li>Each agent computes a description of the graph as seen from its start node.</li>
+        <li>If the start nodes are not symmetric, the two descriptions differ.</li>
+        <li>Use the difference as a label in a schedule of exploring and waiting.</li>
+    </ul>
+</section>
+<section id="rv-anon-memory" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Logarithmic memory suffices</h2>
+    <ul>
+        <li>Identical agents meet whenever their positions are asymmetric, or are symmetric with a long enough delay.</li>
+        <li>Θ(log n) bits suffice when the positions are not symmetric.</li>
+        <li>Trees with simultaneous start: Θ(log ν + log log n) bits for ν leaves; with delay Θ(log n), an exponential gap.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Memory"><span class="">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Memory: logarithmic, and on trees it depends on whether the start is simultaneous.</li>
+        <li>Solvability was settled first: exactly the asymmetric starts (or delayed ones).</li>
+        <li>Next lecture: many agents, and electing a leader among them.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Without labels, asymmetric positions or a start delay break symmetry.</li>
+        <li>The graph seen from the start node can serve as a label.</li>
+        <li>Θ(log n) bits suffice for asymmetric positions.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/rendezvous/anonymous/">Anonymous agents: memory</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/rendezvous/anonymous-trees-simultaneous/">Anonymous agents in trees</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 6 outline: Agents on graphs: exploring a tree">
+<title>Lecture 6: Agents on graphs: exploring a tree (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 1 · Lecture 6</span>
+    <h1>Agents on graphs: exploring a tree</h1>
+    <p class="course-title-meta">A new model, and memory measured in bits</p>
+    <p class="course-assumption"><b>New model:</b> Agents on graphs: mobile agents on an anonymous port-labelled graph, here a tree</p>
+    
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 5</span>
+    <h2>Colours as memory</h2>
+    <ul>
+        <li>For robots in the plane, memory is a light with a few colours.</li>
+        <li>Robots see positions; on a network there is nothing to see but the current node.</li>
+        <li>Today: the second model, where agents move along edges and memory is counted in bits.</li>
+    </ul>
+</section>
+<section id="why-graphs" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Software and robots that move through a network</h2>
+    <ul>
+        <li>Mobile agents visit the nodes of a network to collect, deliver or check.</li>
+        <li>Nodes may be anonymous: no names, for privacy or because they are simple devices.</li>
+        <li>Question: how much memory does an agent need to do anything useful?</li>
+    </ul>
+</section>
+<section id="a-graph-agent" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Anonymous port-labelled graphs</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Graph with n nodes, m edges, maximum degree Δ, diameter D; nodes carry no names.</li>
+        <li>At node v the edges are numbered 1, ..., deg(v): the ports. The two ends of an edge are numbered independently.</li>
+        <li>An agent sees deg(v) and the port it arrived by; it has persistent memory, counted in bits.</li>
+        <li>Synchronous rounds: in each round an agent computes and moves through one port or stays.</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-port-figure" viewBox="0 0 900 340" role="img" aria-label="Five unnamed nodes joined by six edges. Next to each end of every edge is a small port number; each node numbers its own edges 1, 2, 3 independently of its neighbours, so the two ends of one edge can carry different numbers. An agent sits at the leftmost node." xmlns="http://www.w3.org/2000/svg">
+  <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >An anonymous graph with port numbers</text>
+  <line x1="150" y1="170" x2="380" y2="80" stroke="currentColor" stroke-width="2"/>
+  <circle cx="196" cy="152" r="13" style="fill:var(--course-surface)"/><circle cx="196" cy="152" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="196" y="158" font-size="16" text-anchor="middle" font-weight="600" >1</text>
+  <circle cx="334" cy="98" r="13" style="fill:var(--course-surface)"/><circle cx="334" cy="98" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="334" y="104" font-size="16" text-anchor="middle" font-weight="600" >2</text>
+  <line x1="150" y1="170" x2="380" y2="260" stroke="currentColor" stroke-width="2"/>
+  <circle cx="196" cy="188" r="13" style="fill:var(--course-surface)"/><circle cx="196" cy="188" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="196" y="194" font-size="16" text-anchor="middle" font-weight="600" >2</text>
+  <circle cx="334" cy="242" r="13" style="fill:var(--course-surface)"/><circle cx="334" cy="242" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="334" y="248" font-size="16" text-anchor="middle" font-weight="600" >1</text>
+  <line x1="380" y1="80" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <circle cx="428" cy="98" r="13" style="fill:var(--course-surface)"/><circle cx="428" cy="98" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="428" y="104" font-size="16" text-anchor="middle" font-weight="600" >1</text>
+  <circle cx="572" cy="152" r="13" style="fill:var(--course-surface)"/><circle cx="572" cy="152" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="572" y="158" font-size="16" text-anchor="middle" font-weight="600" >3</text>
+  <line x1="380" y1="260" x2="620" y2="170" stroke="currentColor" stroke-width="2"/>
+  <circle cx="428" cy="242" r="13" style="fill:var(--course-surface)"/><circle cx="428" cy="242" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="428" y="248" font-size="16" text-anchor="middle" font-weight="600" >2</text>
+  <circle cx="572" cy="188" r="13" style="fill:var(--course-surface)"/><circle cx="572" cy="188" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="572" y="194" font-size="16" text-anchor="middle" font-weight="600" >1</text>
+  <line x1="620" y1="170" x2="800" y2="90" stroke="currentColor" stroke-width="2"/>
+  <circle cx="656" cy="154" r="13" style="fill:var(--course-surface)"/><circle cx="656" cy="154" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="656" y="160" font-size="16" text-anchor="middle" font-weight="600" >2</text>
+  <circle cx="764" cy="106" r="13" style="fill:var(--course-surface)"/><circle cx="764" cy="106" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="764" y="112" font-size="16" text-anchor="middle" font-weight="600" >1</text>
+  <line x1="380" y1="80" x2="380" y2="260" stroke="currentColor" stroke-width="2"/>
+  <circle cx="380" cy="116" r="13" style="fill:var(--course-surface)"/><circle cx="380" cy="116" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="380" y="122" font-size="16" text-anchor="middle" font-weight="600" >3</text>
+  <circle cx="380" cy="224" r="13" style="fill:var(--course-surface)"/><circle cx="380" cy="224" r="13" fill="rgba(234,88,12,0.22)"/>
+  <text x="380" y="230" font-size="16" text-anchor="middle" font-weight="600" >3</text>
+  <circle cx="150" cy="170" r="22" style="fill:var(--course-surface)"/><circle cx="150" cy="170" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="380" cy="80" r="22" style="fill:var(--course-surface)"/><circle cx="380" cy="80" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="380" cy="260" r="22" style="fill:var(--course-surface)"/><circle cx="380" cy="260" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="620" cy="170" r="22" style="fill:var(--course-surface)"/><circle cx="620" cy="170" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="800" cy="90" r="22" style="fill:var(--course-surface)"/><circle cx="800" cy="90" r="22" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="150" cy="170" r="9" fill="currentColor"/>
+  <text x="150" y="225" font-size="16" text-anchor="middle" font-weight="400" >agent</text>
+  <text x="450" y="318" font-size="17" text-anchor="middle" font-weight="400" >Nodes have no names. Each node numbers its own edges 1, 2, 3, ...</text>
+</svg></div>
+    </div>
+</section>
+<section id="why-tree" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Why start with trees</h2>
+    <ul>
+        <li>On arbitrary graphs an agent cannot recognise a node it has seen before.</li>
+        <li>Budach: no finite automaton explores every graph.</li>
+        <li>On a tree there is only one way back: the topology does part of the work.</li>
+    </ul>
+</section>
+<section id="explore-tree" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Perpetual exploration of a tree</h2>
+    <ul>
+        <li>One agent starts at some node of an unknown tree.</li>
+        <li>Perpetual exploration: every node is visited, and the agent need not stop.</li>
+        <li>How many bits of memory are needed?</li>
+    </ul>
+</section>
+<section id="basic-walk" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Leave by the next port</h2>
+    <ul>
+        <li>Arriving at a node by port p, leave by port (p mod deg(v)) + 1.</li>
+        <li>On a tree this walk traverses every edge once in each direction, then repeats.</li>
+        <li>The agent only has to remember the port it entered by: about log Δ bits.</li>
+    </ul>
+</section>
+<section id="basic-walk-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>Why the walk works, and its memory</h2>
+    <ul>
+        <li>The walk follows the boundary of the tree drawn with ports in cyclic order: an Euler tour of the doubled edges.</li>
+        <li>Upper bound: storing one port takes O(log Δ) bits.</li>
+        <li>Mobility Matters: on trees of maximum degree Δ, perpetual exploration needs Θ(log Δ) bits.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Memory"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="is-focus">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability on trees, then memory: Θ(log Δ) bits, tight.</li>
+        <li>Stopping is harder: on trees, exploration with stop without knowing n has an open memory gap.</li>
+        <li>Next lecture: arbitrary graphs, made explorable by knowing a bound on n.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Agents on anonymous port-labelled graphs; memory in bits.</li>
+        <li>On a tree, leaving by the next port explores perpetually.</li>
+        <li>On trees of maximum degree Δ, Θ(log Δ) bits are necessary and sufficient for perpetual exploration.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/model/mobile-agents-on-graphs/">Mobile agents on graphs</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/exploration/trees-perpetual/">Exploration, trees, perpetual</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/finding-your-way/">Finding your way</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 19 outline: Byzantine faults: gathering against liars">
+<title>Lecture 19: Byzantine faults: gathering against liars (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 3 · Lecture 19</span>
+    <h1>Byzantine faults: gathering against liars</h1>
+    <p class="course-title-meta">Robots and agents that behave arbitrarily</p>
+    <p class="course-assumption"><b>Assumption changed:</b> Byzantine faults: a faulty robot or agent may behave arbitrarily</p>
+    <p class="course-title-meta">Builds on: Crash faults (Lecture 18), Full synchrony (FSYNC) (Lecture 2)</p>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Other parameters"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">From Lecture 18</span>
+    <h2>Up to n − 1 crashes</h2>
+    <ul>
+        <li>Crashed robots are harmless once they stop.</li>
+        <li>A Byzantine robot keeps moving, adversarially.</li>
+        <li>Today: how many Byzantine robots can gathering tolerate?</li>
+    </ul>
+</section>
+<section id="why-byzantine" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Faults that act</h2>
+    <ul>
+        <li>A compromised or malfunctioning robot can move to mislead the others.</li>
+        <li>On graphs a Byzantine agent can also lie in what it says.</li>
+        <li>Weak Byzantine agents cannot fake their identifiers; strong ones can.</li>
+    </ul>
+</section>
+<section id="a-byzantine" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>Byzantine robots</h2>
+    <ul>
+        <li>Up to f robots behave arbitrarily, controlled by the adversary.</li>
+        <li>Why it is harder than crashes: with three robots and one Byzantine robot, gathering and even convergence are impossible in SSYNC.</li>
+    </ul>
+</section>
+<section id="byz-gathering" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Byzantine gathering in FSYNC</h2>
+    <ul>
+        <li>n robots, up to f Byzantine; FSYNC.</li>
+        <li>The correct robots must gather at one point.</li>
+        <li>For which n and f is it possible?</li>
+    </ul>
+</section>
+<section id="byz-idea" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>A target that a minority cannot move</h2>
+    <ul>
+        <li>Choose a target point robust to f outliers (for example, one defined by a majority of positions).</li>
+        <li>Every correct robot sees the same configuration in FSYNC, so all compute the same target.</li>
+        <li>Byzantine robots can shift the target only within limits the correct majority controls.</li>
+    </ul>
+</section>
+<section id="byz-bounds" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>How many Byzantine robots can be tolerated</h2>
+    <ul>
+        <li>Mobility Matters: in FSYNC, gathering tolerates f Byzantine robots when n ≥ 3f + 1.</li>
+        <li>Round robin, rigid moves, strong multiplicity detection: f ≤ ⌊√n / 2⌋ tolerated; no algorithm tolerates f = ⌈n/2⌉.</li>
+        <li>On graphs, with f strongly Byzantine agents, f + 1 good agents (n known) or f + 2 (n unknown) are necessary and sufficient to gather.</li>
+    </ul>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability, Other parameters"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="is-focus">Other parameters</span></p>
+    <ul>
+        <li>Solvability (impossible in SSYNC for three robots), then the number of faults tolerated and the number of good agents.</li>
+        <li>Byzantine faults also appear in search and evacuation (Lecture 25).</li>
+        <li>Module 4 next: markers, teams and hostile networks.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>Three robots with one Byzantine robot cannot gather or converge in SSYNC.</li>
+        <li>In FSYNC, gathering tolerates f Byzantine robots when n ≥ 3f + 1.</li>
+        <li>On graphs, f + 1 or f + 2 good agents are needed.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/byzantine-ssync/">Byzantine faults, SSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/byzantine-fsync/">Byzantine faults, FSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering-graphs/byzantine/">Gathering in graphs, Byzantine</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

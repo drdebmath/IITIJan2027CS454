@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CS 454/654 Lecture 1 outline: Robots that compute by moving">
+<title>Lecture 1: Robots that compute by moving (outline) | CS 454/654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="lecture-runtime.js"></script>
+<link rel="stylesheet" href="lecture-modern.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="title" class="course-title-slide">
+    <span class="course-kicker">CS 454/654 · Module 1 · Lecture 1</span>
+    <h1>Robots that compute by moving</h1>
+    <p class="course-title-meta">Convergence of the weakest robots</p>
+    <p class="course-assumption"><b>New model:</b> The baseline robot model: anonymous, silent, oblivious, disoriented points in Look-Compute-Move cycles, under ASYNC</p>
+    
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
+</section>
+<section id="bridge" class="course-bridge-slide">
+    <span class="course-kicker">Starting point</span>
+    <h2>Algorithms you know see the whole input</h2>
+    <ul>
+        <li>In design and analysis of algorithms, one processor reads the whole input and writes the output.</li>
+        <li>In distributed computing, many processes each see part of the input and must cooperate.</li>
+        <li>In this course the processes move: a position is both what a robot knows and what it outputs.</li>
+        <li>Our question in every lecture: what can be solved, under which assumptions, and at what cost?</li>
+    </ul>
+</section>
+<section id="why-move" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Four models of computing by moving</h2>
+    <ul>
+        <li>Mobile agents on graphs: software or robots moving along the edges of a network.</li>
+        <li>Robots in the plane: a swarm of very weak robots that only see and move.</li>
+        <li>Search in geometric domains: robots looking for a target at an unknown place.</li>
+        <li>Programmable matter: tiny particles on a lattice that reshape themselves.</li>
+    </ul>
+</section>
+<section id="assumption-ladder" class="course-arc-motivation">
+    <span class="course-kicker">Motivation</span>
+    <h2>Problems, settings and the assumption ladder</h2>
+    <ul>
+        <li>A problem is a task: gather, explore, form a pattern, find a target.</li>
+        <li>A setting fixes the assumptions: synchrony, memory, visibility, agreement, faults, knowledge.</li>
+        <li>Mobility Matters orders each assumption on an axis: level 0 assumes nothing, higher levels assume more.</li>
+        <li>This course climbs the ladder: start from the weakest robots, add one assumption per lecture, and say why it is needed.</li>
+    </ul>
+</section>
+<section id="a-oblot" class="course-arc-assumption">
+    <span class="course-kicker">Assumption</span>
+    <h2>The baseline: the weakest robots</h2>
+    <div class="course-split">
+    <div><ul>
+        <li>Robots are points in the plane: anonymous (no identifiers), identical (same algorithm) and silent (no messages).</li>
+        <li>Each robot repeats Look (snapshot in its own coordinates), Compute, Move.</li>
+        <li>Oblivious: nothing survives from one cycle to the next. Disoriented: no common axes, unit or handedness.</li>
+        <li>ASYNC: cycles take arbitrary times; a robot may look while others move. Moves may be stopped early (non-rigid).</li>
+    </ul></div>
+    <div><svg class="course-figure cs454-lcm-figure" viewBox="0 0 900 280" role="img" aria-label="A cycle of three boxes. Look takes a snapshot of the robot positions. Compute turns the snapshot into a destination. Move goes towards the destination. A dashed arrow returns from Move to Look: the cycle repeats, and an oblivious robot forgets everything between cycles." xmlns="http://www.w3.org/2000/svg">
+  <rect x="35" y="60" width="230" height="96" rx="14" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="150" y="100" font-size="22" text-anchor="middle" font-weight="600" >Look</text>
+  <text x="150" y="130" font-size="16" text-anchor="middle" font-weight="400" >snapshot of positions</text>
+  <rect x="335" y="60" width="230" height="96" rx="14" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="450" y="100" font-size="22" text-anchor="middle" font-weight="600" >Compute</text>
+  <text x="450" y="130" font-size="16" text-anchor="middle" font-weight="400" >destination from snapshot</text>
+  <rect x="635" y="60" width="230" height="96" rx="14" fill="rgba(37,99,235,0.18)" stroke="currentColor" stroke-width="2"/>
+  <text x="750" y="100" font-size="22" text-anchor="middle" font-weight="600" >Move</text>
+  <text x="750" y="130" font-size="16" text-anchor="middle" font-weight="400" >towards destination</text>
+  <line x1="265" y1="108" x2="323" y2="108" stroke="currentColor" stroke-width="2.5" /><polygon points="335,108 323,102 323,114" fill="currentColor"/>
+  <line x1="565" y1="108" x2="623" y2="108" stroke="currentColor" stroke-width="2.5" /><polygon points="635,108 623,102 623,114" fill="currentColor"/>
+  <path d="M750 156 C750 230 150 230 150 156" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <polygon points="150,158 143,172 157,172" fill="currentColor"/>
+  <text x="450" y="252" font-size="17" text-anchor="middle" font-weight="400" >repeat; an oblivious robot forgets everything between cycles</text>
+  <text x="450" y="30" font-size="19" text-anchor="middle" font-weight="600" >One cycle of a robot</text>
+</svg></div>
+    </div>
+</section>
+<section id="convergence" class="course-arc-problem">
+    <span class="course-kicker">Problem</span>
+    <h2>Convergence</h2>
+    <ul>
+        <li>n robots start at arbitrary points.</li>
+        <li>For every distance ε &gt; 0, from some time on all robots stay within ε of each other.</li>
+        <li>Robots never need to meet: convergence is the relaxation of gathering.</li>
+        <li>Why convergence first: it is solvable with no assumption beyond the baseline.</li>
+    </ul>
+</section>
+<section id="cog-rule" class="course-arc-solution">
+    <span class="course-kicker">Solution</span>
+    <h2>Move to the centre of gravity</h2>
+    <ul>
+        <li>Look: take the snapshot of all robot positions.</li>
+        <li>Compute: the centre of gravity (the average of the positions).</li>
+        <li>Move: go towards it.</li>
+        <li>The rule uses only the current snapshot: it needs no memory and no identifiers.</li>
+        <li>The centre of gravity is the same point in every coordinate system, so robots with the same snapshot compute the same point.</li>
+    </ul>
+</section>
+<section id="cog-proof" class="course-arc-correctness">
+    <span class="course-kicker">Correctness</span>
+    <h2>The convex hull never grows</h2>
+    <ul>
+        <li>The centre of gravity of the positions lies inside their convex hull, so every destination does.</li>
+        <li>Invariant: no robot ever leaves the current convex hull, even when it acts on an old snapshot.</li>
+        <li>Progress: show that the hull keeps shrinking, so the diameter tends to 0 (the proof idea in class).</li>
+        <li>Cohen and Peleg proved that the centre of gravity rule makes oblivious robots converge in ASYNC, for any n.</li>
+    </ul>
+</section>
+<section id="sim-cog" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>The centre of gravity rule in the simulator</h2>
+    <iframe class="course-sim" data-sim="LCMmodel/?embed&amp;loop=1&amp;algorithm=Gathering&amp;robots=10&amp;seed=3" title="The centre of gravity rule in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">Each robot looks, computes the centre of gravity of the robots it sees, and moves towards it. <a href="https://debasishpattanayak.com/LCMmodel/?algorithm=Gathering&amp;robots=10&amp;seed=3" target="_blank" rel="noopener">Open the full simulator</a></p>
+</section>
+<section id="focus" class="course-arc-focus">
+    <span class="course-kicker">Focus</span>
+    <h2>What the solution focused on</h2>
+    <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
+    <ul>
+        <li>Solvability: convergence is possible for the weakest robots, in the weakest scheduler.</li>
+        <li>Time is open: Mobility Matters records no epoch bound for convergence in ASYNC.</li>
+        <li>Next lecture: robots that must actually meet, and the first assumption that makes meeting possible.</li>
+    </ul>
+</section>
+<section id="summary" class="course-summary-slide">
+    <h2>Summary</h2>
+    <ul>
+        <li>The four models and the assumption ladder that orders each one.</li>
+        <li>The baseline robot model: anonymous, silent, oblivious, disoriented, ASYNC.</li>
+        <li>Convergence is solvable there by moving to the centre of gravity; the convex hull never grows.</li>
+    </ul>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/overview/why-move-to-compute/">Why compute by moving</a>, <a href="https://debasishpattanayak.com/mobility-matters/model/mobile-robots-in-the-plane/">Mobile robots in the plane</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/convergence/async/">Convergence, ASYNC</a>.</p>
+</section>
+</div></div>
+<script>Reveal.initialize({ hash: true });</script>
+<script src="lecture-modern.js"></script>
+</body>
+</html>

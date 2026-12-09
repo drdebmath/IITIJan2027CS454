@@ -148,6 +148,31 @@
     .caption .title { font-weight: 500; margin-top: 2px; }
     .caption .meta { color: var(--muted); font-size: .9rem; max-width: 34em; }
     .caption .open { font-size: .9rem; white-space: nowrap; }
+
+    .ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
+    .ladder span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .85rem; background: var(--surface); }
+    .ladder i { color: var(--muted); font-style: normal; }
+    .lec { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .lec .mono { color: var(--accent); padding-top: 3px; }
+    .lec .title { font-weight: 500; }
+    .lec .meta { grid-column: 2; color: var(--muted); font-size: .88rem; }
+    .lec .meta b { color: var(--text); font-weight: 500; }
+    .group:last-child .lec:last-child { border-bottom: 1px solid var(--line); }
+    .search {
+      width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+    }
+    .search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    .count { color: var(--muted); font-size: .85rem; margin: 8px 0 4px; }
+    .concept { padding: 10px 0; border-top: 1px solid var(--line); }
+    .concept .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .concept .title { font-weight: 500; }
+    .concept .tag { margin-left: 0; }
+    .concept .tag.assume { color: var(--text); background: transparent; border: 1px solid var(--line); }
+    .concept .meta { color: var(--muted); font-size: .86rem; margin-top: 2px; }
+    .concept .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .concept .meta a:hover { color: var(--accent); }
+    .concept:target { background: var(--accent-soft); }
   </style>
 </head>
 <body>
@@ -157,6 +182,8 @@
       <nav aria-label="Sections">
         <a href="#about">About</a>
         <a href="#syllabus">Syllabus</a>
+        <a href="#lectures">Lectures</a>
+        <a href="#concepts">Concepts</a>
         <a href="#schedule">Schedule</a>
         <a href="#books">Books</a>
         <a href="#simulators">Simulators</a>
@@ -194,8 +221,7 @@
         <li>Prove correctness and impossibility results of distributed algorithms.</li>
         <li>Design, simulate and analyse coordination algorithms for multi-robot systems.</li>
       </ul>
-      <h3 class="sub">Prerequisites</h3>
-      <p>Discrete mathematics, and design and analysis of algorithms.</p>
+      <p style="margin-top:20px">Prerequisites: discrete mathematics, and design and analysis of algorithms.</p>
     </section>
 
     <section id="syllabus">
@@ -240,10 +266,42 @@
       </div>
     </section>
 
+    <section id="design">
+      <h2>How the course is built</h2>
+      <p>Each lecture studies one representative problem. The lectures climb a ladder of assumptions. Lecture 1
+        starts with the weakest robots: anonymous, silent, oblivious points under an asynchronous scheduler. Each
+        later lecture adds or changes one assumption, at most two, and first shows why the problem needs it. The
+        assumptions follow the axes of Mobility Matters: scheduler, multiplicity detection, memory and lights,
+        orientation, visibility, identifiers, communication, knowledge of the graph, faults and graph dynamics.</p>
+      <p>Every lecture asks the same questions in the same order. Can the problem be solved at all? How fast? With
+        how much memory? With how many agents, moves or other resources? We call these levels solvability, time,
+        memory and other parameters. Early lectures in a module settle solvability; later lectures in the same model
+        move on to time, then memory, then other parameters.</p>
+      <p class="ladder" aria-label="The hierarchy of questions"><span>Solvability</span><i>→</i><span>Time</span><i>→</i><span>Memory</span><i>→</i><span>Other parameters</span></p>
+    </section>
+
+    <section id="lectures">
+      <h2>Lectures</h2>
+      <p class="notice" style="margin-bottom:18px">These decks are outlines. Each slide lists what the lecture will
+        cover; the full slides will replace them.</p>
+      <div id="lectureList"></div>
+    </section>
+
+    <section id="concepts">
+      <h2>Concepts</h2>
+      <p style="margin-bottom:14px">Each concept links to the slide that introduces it. The first tag gives the
+        concept's level in the hierarchy; the tag "Assumption" marks a concept that introduces an assumption. Under
+        each concept is its lecture and the lecture's assumption. "Builds on" lists the concepts it needs. "Needs"
+        lists the assumptions from earlier lectures that it relies on.</p>
+      <input id="conceptSearch" class="search" type="search" placeholder="Search concepts, for example chirality or dispersion" aria-label="Search concepts" />
+      <p class="count" id="conceptCount" aria-live="polite"></p>
+      <div id="conceptTree"></div>
+    </section>
+
     <section id="schedule">
       <h2>Schedule and grading</h2>
-      <p class="notice">The class schedule, lectures, assessments and grading scheme will be posted here before
-        the first class on 8 January 2027.</p>
+      <p class="notice">The class schedule, assessments and grading scheme will be posted here before the first
+        class on 8 January 2027.</p>
     </section>
 
     <section id="books">
@@ -334,5 +392,82 @@
     CS 454/654 · Department of Computer Science and Engineering, IIT Indore ·
     <a href="https://debasishpattanayak.com/">debasishpattanayak.com</a>
   </footer>
+  <script src="course-data.js"></script>
+  <script src="course-concepts.js"></script>
+  <script>
+    (function () {
+      const data = window.CS454Data, tree = window.CS454ConceptTree, edges = window.CS454ConceptEdges;
+      if (!data || !tree) return;
+      const pad = (n) => String(n).padStart(2, "0");
+      const level = Object.fromEntries(data.levels.map((l) => [l.id, l.label]));
+      const lectureById = Object.fromEntries(data.lectures.map((l) => [l.id, l]));
+      const kind = { "adds": "Adds", "changes": "Changes", "new model": "New model" };
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+      const list = document.getElementById("lectureList");
+      data.modules.forEach((m) => {
+        const group = el("div", "group");
+        group.appendChild(el("h3", "sub", "Module " + m.id + " · " + m.title));
+        data.lectures.filter((l) => l.module === m.id).forEach((l) => {
+          const row = el("div", "lec");
+          row.appendChild(el("span", "mono", pad(l.id)));
+          const head = el("div");
+          const a = el("a", "title", l.title); a.href = l.file;
+          head.append(a, el("span", "tag", "Outline"));
+          row.appendChild(head);
+          const meta = el("div", "meta");
+          const b = el("b", "", kind[l.assumption.kind] + ": ");
+          meta.append(b, document.createTextNode(l.assumption.label + ". Focus: " + l.focus.map((f) => level[f].toLowerCase()).join(", ") + "."));
+          row.appendChild(meta);
+          group.appendChild(row);
+        });
+        list.appendChild(group);
+      });
+
+      const all = tree.flatMap((m) => m.concepts);
+      const byId = Object.fromEntries(all.map((c) => [c.id, c]));
+      const link = (id) => { const c = byId[id]; const a = el("a", "", c.title); a.href = c.href; return a; };
+      const box = document.getElementById("conceptTree");
+      const rows = [];
+      tree.forEach((m) => {
+        const group = el("div", "group");
+        group.appendChild(el("h3", "sub", "Module " + m.id + " · " + m.title));
+        m.concepts.forEach((c) => {
+          const row = el("div", "concept"); row.id = "concept-" + c.id;
+          const head = el("div", "head");
+          const a = el("a", "title", c.title); a.href = c.href;
+          head.append(a, el("span", "tag", level[c.level]));
+          if (c.introduces) head.appendChild(el("span", "tag assume", "Assumption"));
+          row.appendChild(head);
+          const lec = lectureById[c.lecture];
+          const meta = el("div", "meta");
+          meta.appendChild(document.createTextNode("Lecture " + c.lecture + " · " + lec.assumption.label.split(":")[0]));
+          if (c.requires.length) {
+            meta.appendChild(document.createTextNode(" · Builds on: "));
+            c.requires.forEach((r, i) => { if (i) meta.appendChild(document.createTextNode(", ")); meta.appendChild(link(r)); });
+          }
+          if (c.needs.length) {
+            meta.appendChild(document.createTextNode(" · Needs: "));
+            c.needs.forEach((r, i) => { if (i) meta.appendChild(document.createTextNode(", ")); meta.appendChild(link(r)); meta.appendChild(document.createTextNode(" (Lecture " + byId[r].lecture + ")")); });
+          }
+          row.appendChild(meta);
+          group.appendChild(row);
+          rows.push({ row, group, text: [c.title, c.keywords, level[c.level], lec.assumption.label, lec.title].join(" ").toLowerCase() });
+        });
+        box.appendChild(group);
+      });
+      const count = document.getElementById("conceptCount");
+      const total = "concepts and " + edges.length + " prerequisite links";
+      function filter(q) {
+        q = q.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((r) => { const ok = !q || q.split(/\s+/).every((w) => r.text.includes(w)); r.row.hidden = !ok; if (ok) shown++; });
+        box.querySelectorAll(".group").forEach((g) => { g.hidden = !g.querySelector(".concept:not([hidden])"); });
+        count.textContent = q ? shown + " of " + all.length + " concepts match" : all.length + " " + total;
+      }
+      document.getElementById("conceptSearch").addEventListener("input", (e) => filter(e.target.value));
+      filter("");
+    })();
+  </script>
 </body>
 </html>

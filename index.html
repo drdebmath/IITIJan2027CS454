@@ -173,6 +173,37 @@
     .concept .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
     .concept .meta a:hover { color: var(--accent); }
     .concept:target { background: var(--accent-soft); }
+
+    .map {
+      width: min(1040px, calc(100vw - 32px)); margin: 24px 0 0 calc(50% - min(1040px, calc(100vw - 32px)) / 2);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px 24px; align-items: start;
+    }
+    .map .col { display: grid; gap: 28px; }
+    .world h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .world > p { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+    .path { list-style: none; position: relative; margin-top: 6px; }
+    .path::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 22px; width: 2px; background: var(--line); }
+    .path li { position: relative; }
+    .path .step { position: relative; padding: 8px 0 8px 36px; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .path .step::before {
+      content: ""; position: absolute; left: 11px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+      border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg);
+    }
+    .path .new .step { color: var(--text); font-weight: 500; }
+    .node {
+      position: relative; display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 8px; align-items: baseline;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 8px; color: var(--text);
+    }
+    .node:hover { border-color: var(--accent); text-decoration: none; }
+    .node:hover .q { color: var(--accent); }
+    .node .mono { color: var(--accent); text-align: center; }
+    .node .q { font-weight: 500; line-height: 1.4; }
+    .node .uses { grid-column: 2 / 4; color: var(--muted); font-size: .8rem; }
+    .node svg { width: 14px; height: 14px; color: var(--accent); align-self: center; }
+    .all-concepts { margin-top: 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .all-concepts summary { cursor: pointer; font-weight: 500; }
+    .all-concepts summary:hover { color: var(--accent); }
+    .all-concepts[open] { padding-bottom: 20px; }
   </style>
 </head>
 <body>
@@ -182,8 +213,8 @@
       <nav aria-label="Sections">
         <a href="#about">About</a>
         <a href="#syllabus">Syllabus</a>
+        <a href="#map">Map</a>
         <a href="#lectures">Lectures</a>
-        <a href="#concepts">Concepts</a>
         <a href="#schedule">Schedule</a>
         <a href="#books">Books</a>
         <a href="#simulators">Simulators</a>
@@ -266,13 +297,33 @@
       </div>
     </section>
 
+    <section id="map">
+      <h2>Course map</h2>
+      <p>Each box is one lecture and the problem it asks. The line above a box says what changes on the way in.
+        Read each column from top to bottom, from easy to hard. Click a box to open the slides.</p>
+      <div class="map" id="courseMap"></div>
+      <details class="all-concepts" id="concepts">
+        <summary>All concepts</summary>
+        <p style="margin:14px 0">Each concept links to the slide that introduces it. The first tag gives the
+          concept's level in the hierarchy; the tag "Assumption" marks a concept that introduces an assumption. Under
+          each concept is its lecture and the lecture's assumption. "Builds on" lists the concepts it needs. "Needs"
+          lists the assumptions from earlier lectures that it relies on.</p>
+        <input id="conceptSearch" class="search" type="search" placeholder="Search concepts, for example chirality or dispersion" aria-label="Search concepts" />
+        <p class="count" id="conceptCount" aria-live="polite"></p>
+        <div id="conceptTree"></div>
+      </details>
+    </section>
+
     <section id="design">
       <h2>How the course is built</h2>
-      <p>Each lecture studies one representative problem. The lectures climb a ladder of assumptions. Lecture 1
-        starts with the weakest robots: anonymous, silent, oblivious points under an asynchronous scheduler. Each
-        later lecture adds or changes one assumption, at most two, and first shows why the problem needs it. The
-        assumptions follow the axes of Mobility Matters: scheduler, multiplicity detection, memory and lights,
-        orientation, visibility, identifiers, communication, knowledge of the graph, faults and graph dynamics.</p>
+      <p>Each lecture studies one representative problem. Easy models come first. Lecture 1 starts with robots that
+        are simple to reason about: anonymous, silent, oblivious points that all Look, Compute and Move together in
+        rounds (FSYNC). Lectures 2 and 3 then remove synchrony in two steps, first to SSYNC and then to ASYNC. Each
+        step shows what breaks and which new idea repairs it.</p>
+      <p>From Lecture 4 on, each lecture adds or changes one assumption at a time, and first shows why the problem
+        needs it. The assumptions follow the axes of Mobility Matters: scheduler, multiplicity detection, memory and
+        lights, orientation, visibility, identifiers, communication, knowledge of the graph, faults and graph
+        dynamics.</p>
       <p>Every lecture asks the same questions in the same order. Can the problem be solved at all? How fast? With
         how much memory? With how many agents, moves or other resources? We call these levels solvability, time,
         memory and other parameters. Early lectures in a module settle solvability; later lectures in the same model
@@ -287,16 +338,7 @@
       <div id="lectureList"></div>
     </section>
 
-    <section id="concepts">
-      <h2>Concepts</h2>
-      <p style="margin-bottom:14px">Each concept links to the slide that introduces it. The first tag gives the
-        concept's level in the hierarchy; the tag "Assumption" marks a concept that introduces an assumption. Under
-        each concept is its lecture and the lecture's assumption. "Builds on" lists the concepts it needs. "Needs"
-        lists the assumptions from earlier lectures that it relies on.</p>
-      <input id="conceptSearch" class="search" type="search" placeholder="Search concepts, for example chirality or dispersion" aria-label="Search concepts" />
-      <p class="count" id="conceptCount" aria-live="polite"></p>
-      <div id="conceptTree"></div>
-    </section>
+
 
     <section id="schedule">
       <h2>Schedule and grading</h2>
@@ -401,8 +443,42 @@
       const pad = (n) => String(n).padStart(2, "0");
       const level = Object.fromEntries(data.levels.map((l) => [l.id, l.label]));
       const lectureById = Object.fromEntries(data.lectures.map((l) => [l.id, l]));
-      const kind = { "adds": "Adds", "changes": "Changes", "new model": "New model" };
+      const kind = { "adds": "Adds", "changes": "Changes", "removes": "Removes", "new model": "New model" };
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+      const map = document.getElementById("courseMap");
+      if (map && data.worlds) {
+        const lectureOf = Object.fromEntries(data.lectures.map((l) => [l.assumption.id, l]));
+        const simIcon = '<svg viewBox="0 0 16 16" role="img" aria-label="Has a simulator"><title>Has a simulator</title><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5v5l4-2.5z" fill="currentColor"/></svg>';
+        const columns = [["plane"], ["graphs"], ["faults", "search", "matter"]];
+        columns.forEach((ids) => {
+          const col = el("div", "col");
+          ids.forEach((wid) => {
+            const w = data.worlds.find((x) => x.id === wid);
+            const block = el("div", "world");
+            block.append(el("h3", "", w.title), el("p", "", w.description));
+            const ol = el("ol", "path");
+            data.lectures.filter((l) => l.world === wid).forEach((l) => {
+              const li = el("li", l.assumption.kind === "new model" ? "new" : "");
+              li.appendChild(el("p", "step", l.step));
+              const a = el("a", "node"); a.href = l.file;
+              a.setAttribute("aria-label", "Lecture " + l.id + ": " + l.question + " " + l.title);
+              a.append(el("span", "mono", pad(l.id)), el("span", "q", l.question));
+              if (l.sim) a.insertAdjacentHTML("beforeend", simIcon); else a.appendChild(el("span"));
+              const uses = [...new Set(l.needs.map((n) => lectureOf[n]).filter((m) => m && m.world !== wid).map((m) => m.id))].sort((x, y) => x - y);
+              if (uses.length) a.appendChild(el("span", "uses", "Uses Lecture" + (uses.length > 1 ? "s " : " ") + uses.join(", ")));
+              li.appendChild(a);
+              ol.appendChild(li);
+            });
+            block.appendChild(ol);
+            col.appendChild(block);
+          });
+          map.appendChild(col);
+        });
+      }
+      const details = document.getElementById("concepts");
+      const openDetails = () => { if (/^#concept/.test(location.hash) && details) { details.open = true; const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); } };
+      window.addEventListener("hashchange", openDetails);
 
       const list = document.getElementById("lectureList");
       data.modules.forEach((m) => {
@@ -467,6 +543,7 @@
       }
       document.getElementById("conceptSearch").addEventListener("input", (e) => filter(e.target.value));
       filter("");
+      openDetails();
     })();
   </script>
 </body>

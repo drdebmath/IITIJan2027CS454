@@ -85,7 +85,7 @@
             <span class="course-deck-title"><small id="course-deck-location">${lecture ? `Lecture ${pad(lecture.id)} · outline` : 'Outline'}</small><strong>${title}</strong></span>
             <button class="course-slide-next" id="course-slide-next" type="button" aria-label="Next slide">${icon('next', 'Slide')}</button>
             <a class="course-lecture-next${nextLecture ? '' : ' is-disabled'}" href="${nextLecture ? nextLecture.file : '#'}" aria-label="${nextLecture ? `Next lecture: ${nextLecture.title}` : 'No next lecture'}">${icon('next', 'Lecture')}</a>
-            <a class="course-concepts-link" href="index.html#concepts">${icon('concepts', 'Concepts')}</a>
+            <a class="course-concepts-link" href="index.html#map">${icon('concepts', 'Map')}</a>
             <button class="course-theme-button" id="course-theme-button" type="button">${icon('theme', 'Theme')}</button>
             <button class="course-fullscreen-button" id="course-fullscreen-button" type="button">${icon('fullscreen', 'Present')}</button>
         `;
@@ -110,7 +110,7 @@
                 ${previousLecture ? `<a href="${previousLecture.file}"><span>← Previous</span><strong>${previousLecture.title}</strong></a>` : '<span class="is-disabled">No previous lecture</span>'}
                 ${nextLecture ? `<a href="${nextLecture.file}"><span>Next →</span><strong>${nextLecture.title}</strong></a>` : '<span class="is-disabled">No next lecture</span>'}
                 <a href="index.html#lectures"><span>Course home</span><strong>All lectures</strong></a>
-                <a href="index.html#concepts"><span>Concept tree</span><strong>Assumptions and prerequisites</strong></a>
+                <a href="index.html#map"><span>Course map</span><strong>From easy to hard</strong></a>
             </nav>`;
         slides.appendChild(section);
     }

@@ -1,13 +1,13 @@
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from content import LECTURES, MODULES, LEVELS, SIMS
+from content import LECTURES, MODULES, LEVELS, SIMS, WORLDS, MAP
 from figures import FIGURES
 
 OUT = sys.argv[1]
 MM = 'https://debasishpattanayak.com/mobility-matters/'
 SITE = 'https://debasishpattanayak.com/'
 LEVEL_LABEL = {'solvability': 'Solvability', 'time': 'Time', 'memory': 'Memory', 'other': 'Other parameters'}
-KIND = {'adds': 'Assumption added', 'changes': 'Assumption changed', 'new model': 'New model'}
+KIND = {'adds': 'Assumption added', 'changes': 'Assumption changed', 'removes': 'Assumption removed', 'new model': 'New model'}
 ARC_LABEL = {'Motivation': 'Motivation', 'Assumption': 'Assumption', 'Problem': 'Problem', 'Solution': 'Solution',
              'Correctness': 'Correctness', 'Simulator': 'Simulator', 'Focus': 'Focus'}
 
@@ -141,7 +141,11 @@ for c in concepts:
 
 lectures_js = [{'id': l['n'], 'title': l['title'], 'subtitle': l['sub'], 'module': l['module'], 'file': f'lecture{l["n"]}.html',
                 'assumption': {'id': l['assumption'][0], 'label': l['assumption'][1], 'axis': l['assumption'][2], 'kind': l['assumption'][3]},
-                'needs': l['needs'], 'focus': l['focus']} for l in LECTURES]
+                'needs': l['needs'], 'focus': l['focus'],
+                'world': MAP[l['n']][0], 'question': MAP[l['n']][1], 'step': MAP[l['n']][2],
+                'sim': any(s['sim'] for s in l['slides'])} for l in LECTURES]
+assert set(MAP) == {l['n'] for l in LECTURES} and all(MAP[n][0] in {w[0] for w in WORLDS} for n in MAP)
+worlds_js = [{'id': w, 'title': t, 'description': d} for w, t, d in WORLDS]
 modules_js = [{'id': m, 'title': t, 'description': d} for m, t, d in MODULES]
 with open(os.path.join(OUT, 'course-data.js'), 'w') as f:
     f.write('// CS 454/654 lecture plan: one representative problem per lecture; each lecture adds or\n'
@@ -151,8 +155,9 @@ with open(os.path.join(OUT, 'course-data.js'), 'w') as f:
             '(function () {\n    \'use strict\';\n\n'
             f'    const modules = {json.dumps(modules_js, ensure_ascii=False, indent=8)[:-1]}    ];\n\n'
             f'    const levels = {json.dumps([{"id": lv, "label": LEVEL_LABEL[lv]} for lv in LEVELS], ensure_ascii=False)};\n\n'
+            '    const worlds = [\n' + ',\n'.join('        ' + json.dumps(w, ensure_ascii=False) for w in worlds_js) + '\n    ];\n\n'
             '    const lectures = [\n' + ',\n'.join('        ' + json.dumps(l, ensure_ascii=False) for l in lectures_js) + '\n    ];\n\n'
-            '    window.CS454Data = Object.freeze({ modules, levels, lectures });\n}());\n')
+            '    window.CS454Data = Object.freeze({ modules, levels, worlds, lectures });\n}());\n')
 
 with open(os.path.join(OUT, 'course-concepts.js'), 'w') as f:
     f.write('// CS 454/654 concept tree. Each concept links to the slide that introduces it, names the\n'

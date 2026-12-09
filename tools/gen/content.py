@@ -4,7 +4,7 @@
 # Facts come from Mobility Matters (data/ as of commit 534c1a4, verified variants only).
 
 MODULES = [
-    ('1', 'Models and fundamentals', 'The weakest robots and agents, and the first assumptions that make tasks solvable.'),
+    ('1', 'Models and fundamentals', 'Robots that act together in rounds, then less and less synchrony; lights, and agents on graphs.'),
     ('2', 'Coordination algorithms', 'Meeting, electing and breaking symmetry; what identifiers, randomness and communication buy.'),
     ('3', 'Pattern formation and fault tolerance', 'Forming shapes, seeing less, and surviving robots that crash or lie.'),
     ('4', 'Graph and advanced algorithms', 'Markers, teams, hostile networks, continuous search and programmable matter.'),
@@ -30,6 +30,10 @@ SIMS = {
                  'One agent with no map follows exploration sequences of doubling length through the port numbers until it reaches the treasure.'),
     'bhs': ('BlackHoleSearch/?embed&loop=1&algorithm=one_two_two&n=8&hole=4', 'BlackHoleSearch/?algorithm=one_two_two&n=8&hole=4',
             'Agents on an oriented ring locate the node that destroys every agent entering it, and some of them survive to report it.'),
+    'gather-fsync': ('LCMmodel/?embed&loop=1&algorithm=Gathering&robots=10&seed=3&scheduler=fsync', 'LCMmodel/?algorithm=Gathering&robots=10&seed=3&scheduler=fsync',
+                     'Every robot acts in every round: each looks, computes the centre of gravity of the robots it sees, and moves towards it.'),
+    'gather-ssync': ('LCMmodel/?embed&loop=1&algorithm=Gathering&robots=10&seed=3&scheduler=ssync', 'LCMmodel/?algorithm=Gathering&robots=10&seed=3&scheduler=ssync',
+                     'In each round only some robots act; each active robot moves towards the centre of gravity of its snapshot.'),
     'silbot': ('SILBOT/?embed&loop=1&scenario=shaft&detect_trapped=1&auto_complete=1&scheduler=synchronous',
                'SILBOT/?scenario=shaft&detect_trapped=1&auto_complete=1&scheduler=synchronous',
                'Particles that cannot communicate enter through one funnel and fill a narrow shaft, each reading only its twelve neighbouring cells.'),
@@ -54,9 +58,9 @@ def L(**kw):
 
 
 # ---------------------------------------------------------------- Module 1
-L(n=1, module='1', title='Robots that compute by moving',
-  sub='Convergence of the weakest robots',
-  assumption=('oblot', 'The baseline robot model: anonymous, silent, oblivious, disoriented points in Look-Compute-Move cycles, under ASYNC', 'model: robots in the plane', 'new model'),
+L(n=1, module='1', title='Robots in lockstep: gathering under FSYNC',
+  sub='The robot model, with every robot acting in every round',
+  assumption=('oblot', 'The robot model under FSYNC: anonymous, silent, oblivious, disoriented points that Look, Compute and Move together in rounds', 'model: robots in the plane; scheduler', 'new model'),
   needs=[], focus=['solvability'],
   bridge=('Algorithms you know see the whole input', [
       'In design and analysis of algorithms, one processor reads the whole input and writes the output.',
@@ -70,110 +74,163 @@ L(n=1, module='1', title='Robots that compute by moving',
           'Search in geometric domains: robots looking for a target at an unknown place.',
           'Programmable matter: tiny particles on a lattice that reshape themselves.'],
         [C('m1-models', 'Four models of computing by moving', 'solvability', 'agents robots search programmable matter')]),
-      S('Motivation', 'assumption-ladder', 'Problems, settings and the assumption ladder', [
+      S('Motivation', 'assumption-ladder', 'Problems, settings and assumptions', [
           'A problem is a task: gather, explore, form a pattern, find a target.',
           'A setting fixes the assumptions: synchrony, memory, visibility, agreement, faults, knowledge.',
           'Mobility Matters orders each assumption on an axis: level 0 assumes nothing, higher levels assume more.',
-          'This course climbs the ladder: start from the weakest robots, add one assumption per lecture, and say why it is needed.'],
+          'The course starts with the easiest robots to reason about: every robot acts in every round.',
+          'Lectures 2 and 3 then remove synchrony; later lectures add the other assumptions one at a time.'],
         [C('m1-axes', 'Assumption axes and levels', 'solvability', 'setting variant axis level', ['m1-models'])]),
-      S('Assumption', 'a-oblot', 'The baseline: the weakest robots', [
+      S('Assumption', 'a-oblot', 'The robot model', [
           'Robots are points in the plane: anonymous (no identifiers), identical (same algorithm) and silent (no messages).',
-          'Each robot repeats Look (snapshot in its own coordinates), Compute, Move.',
-          'Oblivious: nothing survives from one cycle to the next. Disoriented: no common axes, unit or handedness.',
-          'ASYNC: cycles take arbitrary times; a robot may look while others move. Moves may be stopped early (non-rigid).'],
-        [C('a-oblot', 'Look-Compute-Move robots (OBLOT) under ASYNC', 'solvability', 'look compute move oblivious anonymous disoriented async non-rigid', ['m1-axes'])],
+          'Each robot repeats a cycle: Look (a snapshot in its own coordinates), Compute, Move.',
+          'Oblivious: nothing survives from one cycle to the next. Disoriented: no common axes, unit of length or handedness.',
+          'FSYNC (fully synchronous): time runs in rounds, and in every round all robots Look, Compute and Move together.'],
+        [C('a-oblot', 'Look-Compute-Move robots (OBLOT) under FSYNC', 'solvability', 'look compute move oblivious anonymous disoriented fsync round', ['m1-axes'])],
         fig='lcm'),
-      S('Problem', 'convergence', 'Convergence', [
-          'n robots start at arbitrary points.',
-          'For every distance ε > 0, from some time on all robots stay within ε of each other.',
-          'Robots never need to meet: convergence is the relaxation of gathering.',
-          'Why convergence first: it is solvable with no assumption beyond the baseline.'],
-        [C('m1-convergence', 'Convergence', 'solvability', 'converge epsilon relaxation', ['a-oblot'])]),
-      S('Solution', 'cog-rule', 'Move to the centre of gravity', [
-          'Look: take the snapshot of all robot positions.',
-          'Compute: the centre of gravity (the average of the positions).',
-          'Move: go towards it.',
-          'The rule uses only the current snapshot: it needs no memory and no identifiers.',
-          'The centre of gravity is the same point in every coordinate system, so robots with the same snapshot compute the same point.'],
-        [C('m1-cog', 'Centre of gravity rule', 'solvability', 'centre of gravity average', ['m1-convergence'])]),
-      S('Correctness', 'cog-proof', 'The convex hull never grows', [
-          'The centre of gravity of the positions lies inside their convex hull, so every destination does.',
-          'Invariant: no robot ever leaves the current convex hull, even when it acts on an old snapshot.',
-          'Progress: show that the hull keeps shrinking, so the diameter tends to 0 (the proof idea in class).',
-          'Cohen and Peleg proved that the centre of gravity rule makes oblivious robots converge in ASYNC, for any n.'],
-        [C('m1-hull', 'Invariant and progress: the convex hull', 'solvability', 'invariant potential convex hull diameter', ['m1-cog'])]),
-      S('Simulator', 'sim-cog', 'The centre of gravity rule in the simulator', [], sim='gathering'),
-      S('Focus', 'focus', 'What the solution focused on', [
-          'Solvability: convergence is possible for the weakest robots, in the weakest scheduler.',
-          'Time is open: Mobility Matters records no epoch bound for convergence in ASYNC.',
-          'Next lecture: robots that must actually meet, and the first assumption that makes meeting possible.']),
-  ],
-  summary=['The four models and the assumption ladder that orders each one.',
-           'The baseline robot model: anonymous, silent, oblivious, disoriented, ASYNC.',
-           'Convergence is solvable there by moving to the centre of gravity; the convex hull never grows.'],
-  reading=[('Why compute by moving', 'overview/why-move-to-compute/'), ('Mobile robots in the plane', 'model/mobile-robots-in-the-plane/'),
-           ('Convergence, ASYNC', 'problem/convergence/async/')])
-
-L(n=2, module='1', title='Synchrony: gathering under FSYNC',
-  sub='What a fully synchronous scheduler buys',
-  assumption=('fsync', 'Full synchrony (FSYNC): every robot acts in every round', 'scheduler', 'adds'),
-  needs=['oblot'], focus=['solvability'],
-  bridge=('Converging is not meeting', [
-      'Moving to the centre of gravity brings robots arbitrarily close.',
-      'Gathering asks more: all robots at one point in finite time, and staying there.',
-      'Without further assumptions, oblivious robots cannot gather; today we add synchrony.']),
-  slides=[
-      S('Motivation', 'why-schedulers', 'Who decides when a robot acts?', [
-          'A scheduler, thought of as an adversary, decides when each robot looks, computes and moves.',
-          'Fairness: every robot is activated infinitely often.',
-          'The weaker the scheduler assumption, the more executions an algorithm must survive.'],
-        [C('m1-scheduler', 'The scheduler as an adversary', 'solvability', 'scheduler adversary fairness activation', ['a-oblot'])]),
-      S('Assumption', 'a-fsync', 'Three schedulers', [
-          'FSYNC: all robots act in every round, in lockstep.',
-          'SSYNC: in each round an arbitrary non-empty subset acts, atomically.',
-          'ASYNC: cycles have arbitrary lengths; a robot may look while others are moving.',
-          'Time is counted in rounds (FSYNC, SSYNC) or epochs (ASYNC: intervals in which every robot completes a cycle).'],
-        [C('a-fsync', 'Schedulers FSYNC, SSYNC, ASYNC; rounds and epochs', 'solvability', 'fsync ssync async round epoch', ['m1-scheduler'])],
-        fig='schedulers'),
-      S('Assumption', 'why-fsync', 'Gathering fails without synchrony', [
-          'Without multiplicity detection, deterministic oblivious robots cannot gather, for any n ≥ 2, in SSYNC or ASYNC (Prencipe).',
-          'An algorithm for ASYNC also works in SSYNC and FSYNC; an impossibility moves the other way.',
-          'So the first thing to try is the strongest scheduler: FSYNC.'],
-        [C('m1-sched-hierarchy', 'ASYNC ⇒ SSYNC ⇒ FSYNC: how results transfer', 'solvability', 'hierarchy transfer impossibility', ['a-fsync'])]),
+      S('Assumption', 'why-fsync', 'Why start with FSYNC', [
+          'A scheduler decides when each robot acts. We think of the scheduler as an adversary.',
+          'FSYNC is the friendliest scheduler: every robot sees the same configuration at the same moment.',
+          'No robot moves while another looks, so no snapshot is ever out of date.',
+          'Lectures 2 and 3 take these guarantees away and show what each removal breaks.'],
+        [C('m1-scheduler', 'The scheduler as an adversary', 'solvability', 'scheduler adversary activation', ['a-oblot'])]),
       S('Problem', 'gathering', 'Gathering', [
           'n robots start at distinct points.',
           'All of them must reach one common point in finite time and stay there.',
           'The robots choose the point themselves.',
           'For n = 2 the problem is called rendezvous.'],
-        [C('m1-gathering', 'Gathering', 'solvability', 'gathering meet point rendezvous', ['m1-convergence'])]),
-      S('Solution', 'gather-fsync', 'Centre of gravity, in lockstep', [
-          'In FSYNC all robots see the same configuration at the same time.',
-          'They all compute the same centre of gravity: with rigid moves they meet in one round.',
-          'With non-rigid moves robots can meet early; Balabonski et al. adapt the centre of gravity rule so that early meetings do no harm.'],
-        [C('m1-gather-fsync', 'Gathering in FSYNC without multiplicity detection', 'solvability', 'fsync gathering non-rigid', ['m1-gathering', 'm1-cog'])]),
+        [C('m1-gathering', 'Gathering', 'solvability', 'gathering meet point rendezvous', ['a-oblot'])]),
+      S('Solution', 'cog-rule', 'Move to the centre of gravity', [
+          'Look: take the snapshot of all robot positions.',
+          'Compute: the centre of gravity, which is the average of the positions.',
+          'Move: go towards it.',
+          'The centre of gravity is the same point in every coordinate system, so disoriented robots agree on it.',
+          'A move is rigid when the robot always reaches its destination. With rigid moves, all robots meet in one round.'],
+        [C('m1-cog', 'Centre of gravity rule', 'solvability', 'centre of gravity average rigid', ['m1-gathering'])]),
       S('Correctness', 'gather-fsync-proof', 'Same snapshot, same destination', [
-          'Same snapshot, same rule: no robot is ever surprised by another robot\'s stale view.',
-          'Non-rigid moves: each active robot moves at least a fixed distance δ or reaches its target; show the configuration shrinks by a fixed amount (proof idea).',
-          'Mobility Matters: oblivious, disoriented robots gather under FSYNC from distinct points, without multiplicity detection, even with non-rigid moves; the proof is certified in the Coq proof assistant.']),
+          'In FSYNC all robots compute from the same snapshot, so all of them head for the same point.',
+          'A move is non-rigid when the adversary may stop the robot early, after it has moved at least a fixed distance δ.',
+          'With non-rigid moves robots may meet early; Balabonski et al. adapt the rule so that early meetings do no harm.',
+          'Mobility Matters: oblivious, disoriented robots gather under FSYNC from distinct points, even with non-rigid moves. The proof is checked in the Coq proof assistant.'],
+        [C('m1-gather-fsync', 'Gathering in FSYNC', 'solvability', 'fsync gathering non-rigid coq', ['m1-cog', 'm1-scheduler'])]),
+      S('Simulator', 'sim-fsync', 'Gathering in lockstep in the simulator', [], sim='gather-fsync'),
       S('Focus', 'focus', 'What the solution focused on', [
-          'Solvability: synchrony turns an impossible task into a solvable one.',
-          'Lesson: the scheduler is an assumption with three levels: ASYNC, SSYNC and FSYNC.',
-          'Next lecture: keep ASYNC, and instead let robots see whether a point holds several robots.']),
+          'Solvability: under FSYNC, oblivious and disoriented robots gather with a rule of one line.',
+          'The robots needed no memory, no identifiers and no common axes.',
+          'Next lecture: robots that do not all act in every round.']),
   ],
-  summary=['Schedulers FSYNC, SSYNC and ASYNC; rounds and epochs.',
-           'Without multiplicity detection, gathering is impossible in SSYNC and ASYNC.',
-           'Under FSYNC, the centre of gravity idea gathers oblivious robots.'],
-  reading=[('Gathering', 'problem/gathering/'), ('FSYNC, no multiplicity detection', 'problem/gathering/fsync/'),
-           ('No multiplicity detection, SSYNC', 'problem/gathering/no-multiplicity/'), ('Weak robots in the plane', 'overview/weak-robots/')])
+  summary=['The robot model: anonymous, silent, oblivious, disoriented points in Look-Compute-Move cycles.',
+           'FSYNC: every robot acts in every round.',
+           'Under FSYNC, moving to the centre of gravity gathers the robots, even with non-rigid moves.'],
+  reading=[('Why compute by moving', 'overview/why-move-to-compute/'), ('Mobile robots in the plane', 'model/mobile-robots-in-the-plane/'),
+           ('Gathering', 'problem/gathering/'), ('Gathering, FSYNC', 'problem/gathering/fsync/')])
 
-L(n=3, module='1', title='Multiplicity detection: gathering under ASYNC',
+L(n=2, module='1', title='Not all at once: convergence under SSYNC',
+  sub='What breaks when only some robots act in a round',
+  assumption=('ssync', 'SSYNC (semi-synchronous): rounds remain, but in each round the scheduler chooses which robots act', 'scheduler', 'removes'),
+  needs=['oblot'], focus=['solvability'],
+  bridge=('Lockstep made gathering easy', [
+      'Under FSYNC all robots see the same snapshot and compute the same point.',
+      'Real robots rarely share a clock.',
+      'Today we remove the guarantee that every robot acts in every round.']),
+  slides=[
+      S('Motivation', 'why-ssync', 'What if robots do not move at the same time?', [
+          'Robots wake up at different times: one sensor is slower, one battery is low.',
+          'The scheduler now decides which robots act in each round.',
+          'Fairness: the scheduler activates every robot infinitely often. Without fairness, a robot could sleep forever.']),
+      S('Assumption', 'a-ssync', 'Removed: every robot acts in every round', [
+          'SSYNC: time still runs in rounds, and each Look, Compute and Move happens inside one round.',
+          'In each round the scheduler chooses a nonempty set of robots to act; the others wait.',
+          'Why the removal matters: the scheduler can let one robot move while its partner waits, and keep the robots apart.'],
+        [C('a-ssync', 'SSYNC: some robots act in each round; fairness', 'solvability', 'ssync semi-synchronous round fairness', ['m1-scheduler'])],
+        fig='schedulers'),
+      S('Assumption', 'ssync-breaks', 'What breaks: gathering', [
+          'Multiplicity detection means seeing whether a point holds more than one robot. So far robots see only positions.',
+          'Prencipe: without multiplicity detection, deterministic oblivious robots cannot gather in SSYNC, for any n ≥ 2.',
+          'Proof idea: the scheduler picks the active robots so that the robots never all reach one point (in class).'],
+        [C('m1-ssync-impossible', 'Gathering without multiplicity detection is impossible in SSYNC', 'solvability', 'impossibility multiplicity prencipe', ['a-ssync', 'm1-gather-fsync'])]),
+      S('Problem', 'convergence', 'The new idea: ask for less', [
+          'Convergence: for every distance ε > 0, from some time on all robots stay within ε of each other.',
+          'Robots need never meet. Convergence relaxes gathering.',
+          'Question: does the centre of gravity rule still bring the robots together?'],
+        [C('m1-convergence', 'Convergence', 'solvability', 'converge epsilon relaxation', ['m1-ssync-impossible'])]),
+      S('Solution', 'cog-ssync', 'The same rule, applied by some robots at a time', [
+          'Each active robot moves towards the centre of gravity of its snapshot.',
+          'Waiting robots stay where they are, so the snapshot of an active robot is still true when it moves.',
+          'The rule uses only the current snapshot: no memory, no identifiers and no common axes.']),
+      S('Correctness', 'cog-proof', 'The convex hull never grows', [
+          'The centre of gravity lies inside the convex hull of the positions, so every destination does.',
+          'Invariant: no robot ever leaves the current convex hull.',
+          'Progress: fairness makes every robot move, so the hull keeps shrinking and its diameter tends to 0 (proof idea in class).',
+          'Cohen and Peleg prove that the centre of gravity rule converges for any n, even under ASYNC (next lecture).'],
+        [C('m1-hull', 'Invariant and progress: the convex hull', 'solvability', 'invariant potential convex hull diameter', ['m1-convergence', 'm1-cog'])]),
+      S('Simulator', 'sim-ssync', 'Some robots at a time in the simulator', [], sim='gather-ssync'),
+      S('Focus', 'focus', 'What the solution focused on', [
+          'Solvability: once robots stop acting together, gathering needs more than positions.',
+          'The fix in this lecture: relax gathering to convergence, which the same rule solves.',
+          'Next lecture: remove the rounds as well.']),
+  ],
+  summary=['SSYNC: in each round only some robots act.',
+           'Without multiplicity detection, gathering is impossible in SSYNC, for every n ≥ 2.',
+           'Convergence survives: under the centre of gravity rule the convex hull keeps shrinking.'],
+  reading=[('Gathering without multiplicity detection', 'problem/gathering/no-multiplicity/'), ('Convergence', 'problem/convergence/'),
+           ('Weak robots in the plane', 'overview/weak-robots/')])
+
+L(n=3, module='1', title='No rounds: convergence under ASYNC',
+  sub='Robots that act on old snapshots',
+  assumption=('async', 'ASYNC (asynchronous): no rounds; each Look, Compute and Move takes an arbitrary finite time', 'scheduler', 'removes'),
+  needs=['ssync'], focus=['solvability'],
+  bridge=('Convergence under SSYNC', [
+      'Under SSYNC a robot always moves on a snapshot that is still true.',
+      'The convex hull shrank, so the robots converged.',
+      'Today we remove the rounds, and snapshots can go out of date.']),
+  slides=[
+      S('Motivation', 'why-async', 'What if every robot keeps its own time?', [
+          'Robots run on separate clocks. Each Look, Compute and Move takes a time the robot does not control.',
+          'A robot may look while another robot is halfway through a move.',
+          'ASYNC is the weakest scheduler: an algorithm that works under ASYNC works under every scheduler.']),
+      S('Assumption', 'a-async', 'Removed: rounds', [
+          'ASYNC: each cycle of each robot has an arbitrary finite length, and cycles of different robots overlap freely.',
+          'Time is counted in epochs. An epoch is a shortest interval in which every robot completes at least one cycle.',
+          'Why the removal matters: a robot may compute on a snapshot that is no longer true, and move on it.'],
+        [C('a-async', 'ASYNC: cycles of arbitrary length; epochs', 'solvability', 'async asynchronous epoch', ['a-ssync'])]),
+      S('Assumption', 'sched-hierarchy', 'How results move between schedulers', [
+          'An algorithm that works under ASYNC also works under SSYNC and FSYNC.',
+          'An impossibility under FSYNC also holds under SSYNC and ASYNC.',
+          'So each relaxation can remove solutions and can never add one.'],
+        [C('m1-sched-hierarchy', 'ASYNC ⇒ SSYNC ⇒ FSYNC: how results transfer', 'solvability', 'hierarchy transfer impossibility', ['a-async'])]),
+      S('Problem', 'stale', 'What breaks: old snapshots', [
+          'Robot A looks. Robot B then moves. Robot A computes and moves on its old snapshot.',
+          'Rules that work under SSYNC can fail here: a robot heads for a point computed from positions the others have left.',
+          'Question: does convergence with the centre of gravity rule survive?']),
+      S('Solution', 'stale-safe', 'Destinations inside the hull stay safe', [
+          'An old snapshot shows positions that lay inside the convex hull at the time of the Look.',
+          'The hull never grows, so the old centre of gravity still lies inside the current hull.',
+          'A robot moving on an old snapshot therefore never pushes the hull outwards.'],
+        [C('m1-stale', 'Moves on old snapshots stay inside the hull', 'solvability', 'stale snapshot old view hull', ['m1-hull', 'a-async'])]),
+      S('Correctness', 'cog-async-proof', 'Convergence under ASYNC', [
+          'Cohen and Peleg: moving to the centre of gravity makes oblivious robots converge in ASYNC, for any n.',
+          'The invariant is the one from Lecture 2: no robot leaves the convex hull.',
+          'The progress argument is harder than under SSYNC; its outline is given in class.']),
+      S('Simulator', 'sim-async', 'Robots on their own clocks in the simulator', [], sim='gathering'),
+      S('Focus', 'focus', 'What the solution focused on', [
+          'Solvability: convergence survives the weakest scheduler.',
+          'Time is open: Mobility Matters records no bound on the number of epochs for convergence in ASYNC.',
+          'Next lecture: gathering under ASYNC, with one extra bit of vision.']),
+  ],
+  summary=['ASYNC: cycles of arbitrary length, so robots act on old snapshots.',
+           'Results for ASYNC hold under SSYNC and FSYNC; impossibilities move the other way.',
+           'The centre of gravity rule still converges, because every destination stays inside the hull.'],
+  reading=[('Convergence, ASYNC', 'problem/convergence/async/'), ('Mobile robots in the plane', 'model/mobile-robots-in-the-plane/')])
+
+L(n=4, module='1', title='Multiplicity detection: gathering under ASYNC',
   sub='Seeing that a point holds more than one robot',
   assumption=('multiplicity', 'Weak multiplicity detection: a robot sees whether a point holds one robot or more', 'multiplicity detection', 'adds'),
-  needs=['oblot', 'fsync'], focus=['solvability'],
-  bridge=('Synchrony made gathering possible', [
-      'Under FSYNC, the centre of gravity rule gathers oblivious robots.',
-      'Under SSYNC or ASYNC, without multiplicity detection, no algorithm gathers.',
-      'Today: drop synchrony again (back to ASYNC) and add a different power.']),
+  needs=['async'], focus=['solvability'],
+  bridge=('Convergence is not gathering', [
+      'Under ASYNC the centre of gravity rule makes robots converge, but they may never meet.',
+      'Without multiplicity detection, no algorithm gathers them under SSYNC or ASYNC (Lecture 2).',
+      'Today we keep ASYNC and add one extra bit of vision.']),
   slides=[
       S('Motivation', 'why-mult', 'What a snapshot shows', [
           'Several robots at one point form a multiplicity.',
@@ -184,11 +241,11 @@ L(n=3, module='1', title='Multiplicity detection: gathering under ASYNC',
           'Weak: a robot sees whether a point holds one robot or more than one.',
           'Strong: a robot sees the exact number.',
           'Why it is needed: without it, gathering is impossible in SSYNC and ASYNC (Lecture 2).'],
-        [C('a-multiplicity', 'Multiplicity detection: none, weak, strong', 'solvability', 'multiplicity weak strong tower', ['m1-gathering'])]),
+        [C('a-multiplicity', 'Multiplicity detection: none, weak, strong', 'solvability', 'multiplicity weak strong tower', ['m1-ssync-impossible'])]),
       S('Problem', 'gathering-n3', 'Gathering n ≥ 3 robots in ASYNC', [
-          'The task of Lecture 2, now with an asynchronous scheduler and non-rigid moves.',
+          'The task of Lecture 1, now under ASYNC with non-rigid moves.',
           'Robots are oblivious and disoriented, and detect multiplicities weakly.',
-          'Two robots are excluded: rendezvous behaves differently (Lecture 4).']),
+          'Two robots are excluded: rendezvous behaves differently (Lecture 5).']),
       S('Solution', 'gather-weak', 'Make one multiplicity point and keep it unique', [
           'Once a single point holds more than one robot, it is a target every robot can recognise.',
           'From a configuration without multiplicity, move robots so that exactly one multiplicity point appears.',
@@ -197,11 +254,11 @@ L(n=3, module='1', title='Multiplicity detection: gathering under ASYNC',
         [C('m1-gather-weak', 'Gathering n ≥ 3 robots with weak multiplicity detection', 'solvability', 'unique multiplicity point async', ['a-multiplicity'])]),
       S('Correctness', 'gather-weak-proof', 'The multiplicity point stays unique', [
           'Invariant: after it forms, the multiplicity point stays unique.',
-          'ASYNC hazard: a robot moves on an old snapshot; destinations must stay safe for every possible delay.',
+          'ASYNC hazard: a robot moves on an old snapshot, so destinations must stay safe for every possible delay.',
           'Mobility Matters: Cieliebak, Flocchini, Prencipe and Santoro show that n ≥ 3 oblivious, disoriented ASYNC robots with non-rigid moves and weak multiplicity detection gather from any start.'],
-        [C('m1-unique-target', 'Invariant: a unique target point', 'solvability', 'invariant unique multiplicity', ['m1-gather-weak', 'm1-hull'])]),
+        [C('m1-unique-target', 'Invariant: a unique target point', 'solvability', 'invariant unique multiplicity', ['m1-gather-weak', 'm1-stale'])]),
       S('Focus', 'focus', 'What the solution focused on', [
-          'Solvability, again: one bit of extra vision (one robot or more) replaces synchrony.',
+          'Solvability: one bit of extra vision (one robot or more) makes gathering possible again under ASYNC.',
           'Time: Mobility Matters lists the number of epochs for ASYNC gathering with weak multiplicity detection as open.',
           'Next lecture: what goes wrong with two robots, and memory in the form of a light.'],
         [C('m1-open-epochs', 'Open: epochs for ASYNC gathering', 'time', 'open problem epochs', ['m1-gather-weak'])]),
@@ -211,10 +268,10 @@ L(n=3, module='1', title='Multiplicity detection: gathering under ASYNC',
            'The number of epochs needed is open.'],
   reading=[('Gathering, ASYNC with weak multiplicity detection', 'problem/gathering/async-weak/'), ('Gathering across models', 'overview/gathering-across-models/')])
 
-L(n=4, module='1', title='Lights: rendezvous of two robots',
+L(n=5, module='1', title='Lights: rendezvous of two robots',
   sub='A constant number of colours as memory and communication',
   assumption=('lights', 'Lights (LUMI): a light with a few colours that every robot sees', 'memory and lights', 'adds'),
-  needs=['oblot', 'fsync'], focus=['solvability', 'memory'],
+  needs=['ssync', 'async'], focus=['solvability', 'memory'],
   bridge=('Gathering for n ≥ 3 robots', [
       'Weak multiplicity detection let n ≥ 3 robots gather in ASYNC.',
       'With two robots there is no third robot to break ties.',
@@ -223,18 +280,18 @@ L(n=4, module='1', title='Lights: rendezvous of two robots',
       S('Motivation', 'rv-plane', 'Two robots must meet', [
           'Rendezvous is gathering with n = 2.',
           'In FSYNC it is easy: both move to the midpoint.',
-          'In SSYNC the scheduler may activate only one robot; the two robots can be kept symmetric.'],
+          'In SSYNC the scheduler may activate only one robot, and the two robots can be kept symmetric.'],
         [C('m1-rendezvous', 'Rendezvous of two robots', 'solvability', 'rendezvous two robots midpoint', ['m1-gathering'])]),
       S('Assumption', 'why-lights', 'Two oblivious robots cannot meet in SSYNC', [
           'Suzuki and Yamashita: two oblivious robots without a common orientation cannot meet in SSYNC.',
           'Proof idea: choose the robots\' frames so that their views are symmetric, and choose whom to activate so that they never coincide.',
           'Rendezvous was the first task to separate SSYNC from FSYNC.'],
-        [C('m1-rv-impossible', 'Impossibility of rendezvous for oblivious robots in SSYNC', 'solvability', 'impossibility symmetry adversary', ['m1-rendezvous', 'a-fsync'])],
+        [C('m1-rv-impossible', 'Impossibility of rendezvous for oblivious robots in SSYNC', 'solvability', 'impossibility symmetry adversary', ['m1-rendezvous', 'a-ssync'])],
         fig='rendezvous'),
       S('Assumption', 'a-lights', 'Lights: memory and communication with c colours', [
           'Each robot carries a light showing one of c colours, set during Compute.',
-          'The light persists between cycles: it is memory.',
-          'Other robots see it in their Look: it is communication.',
+          'The light persists between cycles, so it is memory.',
+          'Other robots see it in their Look, so it is also communication.',
           'The number of colours is a measure: how much memory does a task need?'],
         [C('a-lights', 'Luminous robots (LUMI)', 'memory', 'light colours luminous memory communication', ['a-oblot'])]),
       S('Problem', 'rv-lights-problem', 'Rendezvous with lights in ASYNC', [
@@ -246,64 +303,29 @@ L(n=4, module='1', title='Lights: rendezvous of two robots',
           'Heriban, Défago and Tixeuil: 2 colours suffice in ASYNC with non-rigid moves, from any initial colours, and 2 is optimal.'],
         [C('m1-rv-lights', 'Rendezvous with two colours in ASYNC', 'memory', 'two colours optimal self-stabilizing', ['a-lights', 'm1-rv-impossible'])]),
       S('Correctness', 'rv-lights-proof', 'Every reachable state leads to a meeting', [
-          'Enumerate the pairs (colour, position) a robot can observe; show every reachable state leads to meeting.',
+          'Enumerate the pairs (colour, position) a robot can observe; show every reachable state leads to a meeting.',
           'Self-stabilising: correct from any initial colours.',
-          'Lower bound: with one colour the robots are oblivious, and Suzuki and Yamashita apply.']),
+          'Lower bound, in SSYNC and ASYNC: with one colour the robots are oblivious, and Suzuki and Yamashita apply.']),
+      S('Solution', 'rv-fsta-fcom', 'Half a light: internal or external', [
+          'FSTA (finite state): a robot sees only its own light, which is internal memory.',
+          'FCOM (finite communication): a robot sees only the other robot\'s light, which is a message.',
+          'In SSYNC with FCOM, 3 colours suffice and 2 are impossible.',
+          'In SSYNC with FSTA, 3 colours suffice with rigid moves, or with non-rigid moves if the robots know δ; 2 are impossible.'],
+        [C('m1-fsta-fcom', 'Light models FSTA and FCOM', 'memory', 'fsta fcom internal external light', ['a-lights']),
+         C('m1-rv-three', 'Rendezvous in SSYNC with three colours', 'memory', 'three colours fcom fsta', ['m1-fsta-fcom', 'm1-rv-lights'])]),
       S('Focus', 'focus', 'What the solution focused on', [
           'Solvability: one light turns an impossible task into a solvable one.',
-          'Memory: the number of colours, settled exactly at 2 for rendezvous in ASYNC.',
-          'Next lecture: what if a robot sees only its own light, or only the other\'s?']),
-  ],
-  summary=['Two oblivious robots cannot meet in SSYNC.',
-           'A light is memory and communication; colours are a measure.',
-           'With lights visible to both, 2 colours suffice for rendezvous in ASYNC, and are optimal.'],
-  reading=[('Rendezvous, SSYNC', 'problem/gathering/two-ssync/'), ('Rendezvous with full lights', 'problem/gathering/two-lights/'),
-           ('Weak robots in the plane', 'overview/weak-robots/')])
-
-L(n=5, module='1', title='Internal and external lights',
-  sub='Splitting memory from communication',
-  assumption=('fsta-fcom', 'Internal or external lights (FSTA, FCOM): a light that only its owner sees, or only the others see', 'memory and lights', 'changes'),
-  needs=['lights', 'fsync'], focus=['memory'],
-  bridge=('Two colours suffice', [
-      'A light visible to both robots gives rendezvous in ASYNC with 2 colours.',
-      'A LUMI light is two things at once: memory and a message.',
-      'Today we separate them and count colours again.']),
-  slides=[
-      S('Motivation', 'why-split', 'Memory or communication: which one helps?', [
-          'A robot may need to remember its own phase.',
-          'Or it may need to tell the other robot something.',
-          'Weakening the light in each direction shows which role a task needs.']),
-      S('Assumption', 'a-fsta-fcom', 'Four light models', [
-          'OBLOT: no light.',
-          'FSTA (finite state): a robot sees only its own light, that is, constant internal memory.',
-          'FCOM (finite communication): a robot sees only the others\' lights.',
-          'LUMI: every light is visible to everyone.'],
-        [C('a-fsta-fcom', 'Light models FSTA and FCOM', 'memory', 'fsta fcom internal external light', ['a-lights'])]),
-      S('Problem', 'rv-ssync-lights', 'Rendezvous in SSYNC with a weaker light', [
-          'Two robots, SSYNC, with an FCOM light or an FSTA light.',
-          'How many colours are needed, and do the robots need to know the minimum move δ?']),
-      S('Solution', 'rv-fsta-fcom', 'Three colours suffice in SSYNC', [
-          'FCOM, SSYNC: 3 colours suffice and 2 are impossible.',
-          'FSTA, SSYNC, non-rigid: 3 colours suffice if the robots know δ; 2 are impossible.',
-          'FSTA, SSYNC, rigid moves: exactly 3 colours.',
-          'Algorithm idea: the colour sequence encodes a phase that survives arbitrary activations (details in class).'],
-        [C('m1-rv-three', 'Rendezvous in SSYNC with three colours', 'memory', 'three colours fcom fsta', ['a-fsta-fcom', 'm1-rv-lights'])]),
-      S('Correctness', 'rv-fsta-lower', 'Why two colours fail', [
-          'With two colours, build an activation sequence that returns the pair to a symmetric situation.',
-          'The adversary repeats it forever, so the robots never meet.',
-          'Statement and proof idea in class.']),
-      S('Focus', 'focus', 'What the solution focused on', [
-          'Memory: the exact number of colours, as each half of the light is taken away.',
+          'Memory: 2 colours for rendezvous in ASYNC with full lights; 3 colours in SSYNC with half a light.',
           'Open: whether robots with internal lights (FSTA) can meet in ASYNC at all.',
           'Next lecture: a new model, agents on graphs, where memory is counted in bits.'],
         [C('m1-fsta-async-open', 'Open: FSTA rendezvous in ASYNC', 'solvability', 'open problem fsta async', ['m1-rv-three'])]),
   ],
-  summary=['FSTA lights are internal memory; FCOM lights are messages.',
-           'In SSYNC both give rendezvous with 3 colours, and 2 are impossible.',
-           'FSTA rendezvous in ASYNC is open.'],
-  reading=[('Rendezvous, FCOM, SSYNC', 'problem/gathering/two-fcom-ssync/'), ('Rendezvous, FSTA, SSYNC', 'problem/gathering/two-fsta/'),
+  summary=['Two oblivious robots cannot meet in SSYNC.',
+           'A light is memory and communication; 2 colours suffice for rendezvous in ASYNC, and are optimal.',
+           'With only an internal or only an external light, 3 colours suffice in SSYNC; FSTA rendezvous in ASYNC is open.'],
+  reading=[('Rendezvous, SSYNC', 'problem/gathering/two-ssync/'), ('Rendezvous with full lights', 'problem/gathering/two-lights/'),
+           ('Rendezvous, FCOM, SSYNC', 'problem/gathering/two-fcom-ssync/'), ('Rendezvous, FSTA, SSYNC', 'problem/gathering/two-fsta/'),
            ('Rendezvous, FSTA, ASYNC', 'problem/gathering/two-fsta-async/')])
-
 L(n=6, module='1', title='Agents on graphs: exploring a tree',
   sub='A new model, and memory measured in bits',
   assumption=('graph-agent', 'Agents on graphs: mobile agents on an anonymous port-labelled graph, here a tree', 'model: agents on graphs; topology', 'new model'),
@@ -410,7 +432,7 @@ L(n=8, module='2', title='Symmetry and leader election in the plane',
   needs=['oblot'], focus=['solvability'],
   bridge=('Assumptions that make tasks solvable', [
       'Synchrony, multiplicity detection, lights and knowledge each made a task solvable.',
-      'Lecture 4 showed the common enemy: symmetric robots that the adversary keeps symmetric.',
+      'Lecture 5 showed the common enemy: symmetric robots that the adversary keeps symmetric.',
       'Module 2 asks how coordination breaks symmetry, starting in the plane.']),
   slides=[
       S('Motivation', 'why-leader', 'Why elect a leader?', [
@@ -457,7 +479,7 @@ L(n=8, module='2', title='Symmetry and leader election in the plane',
 L(n=9, module='2', title='Randomness: scattering',
   sub='Breaking symmetry with coin flips',
   assumption=('randomness', 'Randomized algorithms: each robot may flip coins', 'randomness', 'adds'),
-  needs=['oblot', 'fsync', 'multiplicity'], focus=['solvability', 'time'],
+  needs=['async', 'multiplicity'], focus=['solvability', 'time'],
   bridge=('Symmetric starts defeat leader election', [
       'A deterministic algorithm cannot break a symmetry that the adversary preserves.',
       'The strongest symmetry: several robots on the same point.',
@@ -746,7 +768,7 @@ L(n=15, module='3', title='Non-rigid moves: uniform circle formation',
       S('Assumption', 'a-non-rigid', 'Rigid and non-rigid moves', [
           'Rigid: a robot always reaches the destination it computed.',
           'Non-rigid: the adversary may stop it early, but only after a distance δ > 0 (or at the destination).',
-          'Today we insist on non-rigid moves and no agreement: the weakest robots of Lecture 1.'],
+          'Today we insist on non-rigid moves and no agreement: the ASYNC robots of Lecture 3.'],
         [C('a-non-rigid', 'Rigid versus non-rigid movement', 'solvability', 'rigid non-rigid delta stop', ['a-oblot'])]),
       S('Problem', 'ucf', 'Uniform circle formation', [
           'n robots at distinct points must reach the vertices of a regular n-gon (any position and size) and stay.',
@@ -778,11 +800,11 @@ L(n=15, module='3', title='Non-rigid moves: uniform circle formation',
 L(n=16, module='3', title='Opacity: mutual visibility',
   sub='Robots that hide each other, and lights that help',
   assumption=('opacity', 'Opaque robots: a robot hides the robots behind it on a line of sight', 'opacity', 'adds'),
-  needs=['lights', 'fsync', 'non-rigid'], focus=['memory', 'time'],
+  needs=['lights', 'async', 'non-rigid'], focus=['memory', 'time'],
   bridge=('The weakest robots form a circle', [
       'So far every robot saw every other robot.',
       'Real robots are bodies: they block lines of sight.',
-      'Today: opaque robots, and lights from Lecture 4 to cope.']),
+      'Today: opaque robots, and lights from Lecture 5 to cope.']),
   slides=[
       S('Motivation', 'why-opacity', 'When robots block the view', [
           'Three collinear robots: the middle one hides the outer two from each other.',
@@ -821,7 +843,7 @@ L(n=16, module='3', title='Opacity: mutual visibility',
 L(n=17, module='3', title='Limited visibility: convergence',
   sub='Robots that see only within a radius',
   assumption=('limited-vis', 'Limited visibility: a robot sees only robots within distance V', 'visibility', 'adds'),
-  needs=['oblot', 'fsync', 'compass'], focus=['solvability', 'time'],
+  needs=['ssync', 'compass'], focus=['solvability', 'time'],
   bridge=('Robots that block the view', [
       'Opaque robots see less because others block them.',
       'Robots whose sensors have a short range see less because of distance.',
@@ -838,7 +860,7 @@ L(n=17, module='3', title='Limited visibility: convergence',
         [C('a-limited-vis', 'Limited visibility and the visibility graph', 'solvability', 'visibility radius graph connected', ['a-oblot'])],
         fig='visibility'),
       S('Problem', 'conv-limited', 'Convergence with limited visibility', [
-          'The task of Lecture 1: get arbitrarily close.',
+          'The task of Lecture 2: get arbitrarily close.',
           'Oblivious, disoriented robots; SSYNC; rigid moves; connected visibility graph at the start.']),
       S('Solution', 'go-to-center', 'Go-To-Center', [
           'Ando, Oasa, Suzuki and Yamashita: move towards the centre of the smallest enclosing circle of the visible robots.',
@@ -865,11 +887,11 @@ L(n=17, module='3', title='Limited visibility: convergence',
 L(n=18, module='3', title='Crash faults: gathering despite failures',
   sub='Robots that stop for good',
   assumption=('crash', 'Crash faults: a robot may stop forever at any time', 'faults', 'adds'),
-  needs=['oblot', 'fsync', 'multiplicity'], focus=['solvability', 'other'],
+  needs=['ssync', 'multiplicity'], focus=['solvability', 'other'],
   bridge=('Every robot followed the algorithm', [
       'All robots so far followed the algorithm forever.',
       'Hardware fails: a robot can stop.',
-      'Today: crash faults, and the gathering problem of Lecture 3.']),
+      'Today: crash faults, and the gathering problem of Lecture 4.']),
   slides=[
       S('Motivation', 'why-faults', 'What can go wrong', [
           'Crash: a robot stops acting forever.',
@@ -909,7 +931,7 @@ L(n=18, module='3', title='Crash faults: gathering despite failures',
 L(n=19, module='3', title='Byzantine faults: gathering against liars',
   sub='Robots and agents that behave arbitrarily',
   assumption=('byzantine', 'Byzantine faults: a faulty robot or agent may behave arbitrarily', 'faults', 'changes'),
-  needs=['crash', 'fsync'], focus=['solvability', 'other'],
+  needs=['crash', 'oblot'], focus=['solvability', 'other'],
   bridge=('Up to n − 1 crashes', [
       'Crashed robots are harmless once they stop.',
       'A Byzantine robot keeps moving, adversarially.',
@@ -1344,3 +1366,45 @@ L(n=28, module='4', title='Programmable matter: leader election',
            'Symmetric configurations force up to 2, 3 or 6 leaders for stationary particles.'],
   reading=[('Programmable matter', 'model/programmable-matter/'), ('Leader election in programmable matter', 'problem/leader-election-amoebots/'),
            ('From robots to particles', 'overview/robots-to-particles/'), ('The most consequential open problems', 'overview/consequential-open-problems/')])
+
+
+# The concept map on the syllabus page. Each lecture sits in one world and carries its problem
+# as a plain question and its assumption change as a plain phrase (the step into the lecture).
+WORLDS = [
+    ('plane', 'Robots in the plane', 'Points that look, compute and move.'),
+    ('graphs', 'Agents on graphs', 'Agents that walk along the edges of a network.'),
+    ('faults', 'Faults and hostile networks', 'Robots that fail, and networks that fight back.'),
+    ('search', 'Search', 'Robots looking for a target on a line or in the plane.'),
+    ('matter', 'Programmable matter', 'Tiny particles on a lattice.'),
+]
+
+MAP = {
+    1: ('plane', 'Can robots meet at one point?', 'Start: every robot moves in every round'),
+    2: ('plane', 'Can robots get close when they cannot meet?', 'What if only some robots move in each round?'),
+    3: ('plane', 'Do robots still get close on their own clocks?', 'What if each robot keeps its own time?'),
+    4: ('plane', 'Can robots meet after all?', 'Let robots see where two or more stand together'),
+    5: ('plane', 'Can two robots meet?', 'Give each robot a light'),
+    6: ('graphs', 'Can an agent visit every node of a tree?', 'New world: agents walk along the edges of a network'),
+    7: ('graphs', 'Can an agent explore a network and know it is done?', 'Tell the agent how big the network is'),
+    8: ('plane', 'Can robots choose a leader?', 'Let robots agree on clockwise'),
+    9: ('plane', 'Can robots spread out?', 'Let robots flip coins'),
+    10: ('graphs', 'Can two agents meet in a network?', 'Give each agent a name'),
+    11: ('graphs', 'Can agents without names meet?', 'Take the names away; start at different places or times'),
+    12: ('graphs', 'Can a team of agents choose a leader?', 'Let agents talk when they share a node'),
+    13: ('graphs', 'How fast can a team explore a tree?', 'Change how far agents can talk'),
+    14: ('plane', 'Can robots form any shape?', 'Let robots agree on a direction'),
+    15: ('plane', 'Can robots stand evenly on a circle?', 'What if a move can stop early?'),
+    16: ('plane', 'Can every robot see every other robot?', 'What if robots block the view?'),
+    17: ('plane', 'Can short-sighted robots get close?', 'What if robots see only nearby robots?'),
+    18: ('faults', 'Can robots meet when some crash?', 'Some robots crash'),
+    19: ('faults', 'Can robots meet when some lie?', 'Some robots lie'),
+    20: ('graphs', 'Can an agent explore without knowing the size?', 'Take the size away; give the agent a pebble'),
+    21: ('graphs', 'Can agents spread out, one per node?', 'Start every agent on the same node'),
+    22: ('graphs', 'Can an agent explore a ring that keeps changing?', 'What if links break and come back?'),
+    23: ('faults', 'Find the deadly node', 'One node destroys every agent that enters'),
+    24: ('faults', 'Can agents catch an invisible intruder?', 'Unguarded nodes get dirty again'),
+    25: ('search', 'How fast can a robot find a point on a line?', 'New world: robots search a line or the plane'),
+    26: ('search', 'How fast can two robots leave a disk?', 'Let searchers talk, face to face or by radio'),
+    27: ('search', 'How often can robots patrol a fence?', 'Give robots different speeds'),
+    28: ('matter', 'Can particles choose a leader?', 'New world: tiny particles on a lattice'),
+}

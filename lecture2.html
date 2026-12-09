@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CS 454/654 Lecture 2 outline: Synchrony: gathering under FSYNC">
-<title>Lecture 2: Synchrony: gathering under FSYNC (outline) | CS 454/654</title>
+<meta name="description" content="CS 454/654 Lecture 2 outline: Not all at once: convergence under SSYNC">
+<title>Lecture 2: Not all at once: convergence under SSYNC (outline) | CS 454/654</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -15,40 +15,39 @@
 <div class="reveal"><div class="slides">
 <section id="title" class="course-title-slide">
     <span class="course-kicker">CS 454/654 · Module 1 · Lecture 2</span>
-    <h1>Synchrony: gathering under FSYNC</h1>
-    <p class="course-title-meta">What a fully synchronous scheduler buys</p>
-    <p class="course-assumption"><b>Assumption added:</b> Full synchrony (FSYNC): every robot acts in every round</p>
-    <p class="course-title-meta">Builds on: The baseline robot model (Lecture 1)</p>
+    <h1>Not all at once: convergence under SSYNC</h1>
+    <p class="course-title-meta">What breaks when only some robots act in a round</p>
+    <p class="course-assumption"><b>Assumption removed:</b> SSYNC (semi-synchronous): rounds remain, but in each round the scheduler chooses which robots act</p>
+    <p class="course-title-meta">Builds on: The robot model under FSYNC (Lecture 1)</p>
     <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
     <p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>
 </section>
 <section id="bridge" class="course-bridge-slide">
     <span class="course-kicker">From Lecture 1</span>
-    <h2>Converging is not meeting</h2>
+    <h2>Lockstep made gathering easy</h2>
     <ul>
-        <li>Moving to the centre of gravity brings robots arbitrarily close.</li>
-        <li>Gathering asks more: all robots at one point in finite time, and staying there.</li>
-        <li>Without further assumptions, oblivious robots cannot gather; today we add synchrony.</li>
+        <li>Under FSYNC all robots see the same snapshot and compute the same point.</li>
+        <li>Real robots rarely share a clock.</li>
+        <li>Today we remove the guarantee that every robot acts in every round.</li>
     </ul>
 </section>
-<section id="why-schedulers" class="course-arc-motivation">
+<section id="why-ssync" class="course-arc-motivation">
     <span class="course-kicker">Motivation</span>
-    <h2>Who decides when a robot acts?</h2>
+    <h2>What if robots do not move at the same time?</h2>
     <ul>
-        <li>A scheduler, thought of as an adversary, decides when each robot looks, computes and moves.</li>
-        <li>Fairness: every robot is activated infinitely often.</li>
-        <li>The weaker the scheduler assumption, the more executions an algorithm must survive.</li>
+        <li>Robots wake up at different times: one sensor is slower, one battery is low.</li>
+        <li>The scheduler now decides which robots act in each round.</li>
+        <li>Fairness: the scheduler activates every robot infinitely often. Without fairness, a robot could sleep forever.</li>
     </ul>
 </section>
-<section id="a-fsync" class="course-arc-assumption">
+<section id="a-ssync" class="course-arc-assumption">
     <span class="course-kicker">Assumption</span>
-    <h2>Three schedulers</h2>
+    <h2>Removed: every robot acts in every round</h2>
     <div class="course-split">
     <div><ul>
-        <li>FSYNC: all robots act in every round, in lockstep.</li>
-        <li>SSYNC: in each round an arbitrary non-empty subset acts, atomically.</li>
-        <li>ASYNC: cycles have arbitrary lengths; a robot may look while others are moving.</li>
-        <li>Time is counted in rounds (FSYNC, SSYNC) or epochs (ASYNC: intervals in which every robot completes a cycle).</li>
+        <li>SSYNC: time still runs in rounds, and each Look, Compute and Move happens inside one round.</li>
+        <li>In each round the scheduler chooses a nonempty set of robots to act; the others wait.</li>
+        <li>Why the removal matters: the scheduler can let one robot move while its partner waits, and keep the robots apart.</li>
     </ul></div>
     <div><svg class="course-figure cs454-sched-figure" viewBox="0 0 900 430" role="img" aria-label="Three time lines of three robots each. FSYNC: every robot runs one cycle in every round, aligned. SSYNC: rounds are aligned, but in each round only some robots act. ASYNC: cycles have different lengths and start at different times. Each bar is one Look-Compute-Move cycle of one robot." xmlns="http://www.w3.org/2000/svg">
   <text x="450" y="28" font-size="19" text-anchor="middle" font-weight="600" >Three robots, one time line per scheduler</text>
@@ -101,61 +100,67 @@
 </svg></div>
     </div>
 </section>
-<section id="why-fsync" class="course-arc-assumption">
+<section id="ssync-breaks" class="course-arc-assumption">
     <span class="course-kicker">Assumption</span>
-    <h2>Gathering fails without synchrony</h2>
+    <h2>What breaks: gathering</h2>
     <ul>
-        <li>Without multiplicity detection, deterministic oblivious robots cannot gather, for any n ≥ 2, in SSYNC or ASYNC (Prencipe).</li>
-        <li>An algorithm for ASYNC also works in SSYNC and FSYNC; an impossibility moves the other way.</li>
-        <li>So the first thing to try is the strongest scheduler: FSYNC.</li>
+        <li>Multiplicity detection means seeing whether a point holds more than one robot. So far robots see only positions.</li>
+        <li>Prencipe: without multiplicity detection, deterministic oblivious robots cannot gather in SSYNC, for any n ≥ 2.</li>
+        <li>Proof idea: the scheduler picks the active robots so that the robots never all reach one point (in class).</li>
     </ul>
 </section>
-<section id="gathering" class="course-arc-problem">
+<section id="convergence" class="course-arc-problem">
     <span class="course-kicker">Problem</span>
-    <h2>Gathering</h2>
+    <h2>The new idea: ask for less</h2>
     <ul>
-        <li>n robots start at distinct points.</li>
-        <li>All of them must reach one common point in finite time and stay there.</li>
-        <li>The robots choose the point themselves.</li>
-        <li>For n = 2 the problem is called rendezvous.</li>
+        <li>Convergence: for every distance ε &gt; 0, from some time on all robots stay within ε of each other.</li>
+        <li>Robots need never meet. Convergence relaxes gathering.</li>
+        <li>Question: does the centre of gravity rule still bring the robots together?</li>
     </ul>
 </section>
-<section id="gather-fsync" class="course-arc-solution">
+<section id="cog-ssync" class="course-arc-solution">
     <span class="course-kicker">Solution</span>
-    <h2>Centre of gravity, in lockstep</h2>
+    <h2>The same rule, applied by some robots at a time</h2>
     <ul>
-        <li>In FSYNC all robots see the same configuration at the same time.</li>
-        <li>They all compute the same centre of gravity: with rigid moves they meet in one round.</li>
-        <li>With non-rigid moves robots can meet early; Balabonski et al. adapt the centre of gravity rule so that early meetings do no harm.</li>
+        <li>Each active robot moves towards the centre of gravity of its snapshot.</li>
+        <li>Waiting robots stay where they are, so the snapshot of an active robot is still true when it moves.</li>
+        <li>The rule uses only the current snapshot: no memory, no identifiers and no common axes.</li>
     </ul>
 </section>
-<section id="gather-fsync-proof" class="course-arc-correctness">
+<section id="cog-proof" class="course-arc-correctness">
     <span class="course-kicker">Correctness</span>
-    <h2>Same snapshot, same destination</h2>
+    <h2>The convex hull never grows</h2>
     <ul>
-        <li>Same snapshot, same rule: no robot is ever surprised by another robot's stale view.</li>
-        <li>Non-rigid moves: each active robot moves at least a fixed distance δ or reaches its target; show the configuration shrinks by a fixed amount (proof idea).</li>
-        <li>Mobility Matters: oblivious, disoriented robots gather under FSYNC from distinct points, without multiplicity detection, even with non-rigid moves; the proof is certified in the Coq proof assistant.</li>
+        <li>The centre of gravity lies inside the convex hull of the positions, so every destination does.</li>
+        <li>Invariant: no robot ever leaves the current convex hull.</li>
+        <li>Progress: fairness makes every robot move, so the hull keeps shrinking and its diameter tends to 0 (proof idea in class).</li>
+        <li>Cohen and Peleg prove that the centre of gravity rule converges for any n, even under ASYNC (next lecture).</li>
     </ul>
+</section>
+<section id="sim-ssync" class="course-arc-simulator">
+    <span class="course-kicker">Simulator</span>
+    <h2>Some robots at a time in the simulator</h2>
+    <iframe class="course-sim" data-sim="LCMmodel/?embed&amp;loop=1&amp;algorithm=Gathering&amp;robots=10&amp;seed=3&amp;scheduler=ssync" title="Some robots at a time in the simulator" loading="lazy" allow="fullscreen"></iframe>
+    <p class="course-sim-caption">In each round only some robots act; each active robot moves towards the centre of gravity of its snapshot. <a href="https://debasishpattanayak.com/LCMmodel/?algorithm=Gathering&amp;robots=10&amp;seed=3&amp;scheduler=ssync" target="_blank" rel="noopener">Open the full simulator</a></p>
 </section>
 <section id="focus" class="course-arc-focus">
     <span class="course-kicker">Focus</span>
     <h2>What the solution focused on</h2>
     <p class="course-ladder" aria-label="Hierarchy: solvability, time, memory, other parameters. This lecture: Solvability"><span class="is-focus">Solvability</span><i>→</i><span class="">Time</span><i>→</i><span class="">Memory</span><i>→</i><span class="">Other parameters</span></p>
     <ul>
-        <li>Solvability: synchrony turns an impossible task into a solvable one.</li>
-        <li>Lesson: the scheduler is an assumption with three levels: ASYNC, SSYNC and FSYNC.</li>
-        <li>Next lecture: keep ASYNC, and instead let robots see whether a point holds several robots.</li>
+        <li>Solvability: once robots stop acting together, gathering needs more than positions.</li>
+        <li>The fix in this lecture: relax gathering to convergence, which the same rule solves.</li>
+        <li>Next lecture: remove the rounds as well.</li>
     </ul>
 </section>
 <section id="summary" class="course-summary-slide">
     <h2>Summary</h2>
     <ul>
-        <li>Schedulers FSYNC, SSYNC and ASYNC; rounds and epochs.</li>
-        <li>Without multiplicity detection, gathering is impossible in SSYNC and ASYNC.</li>
-        <li>Under FSYNC, the centre of gravity idea gathers oblivious robots.</li>
+        <li>SSYNC: in each round only some robots act.</li>
+        <li>Without multiplicity detection, gathering is impossible in SSYNC, for every n ≥ 2.</li>
+        <li>Convergence survives: under the centre of gravity rule the convex hull keeps shrinking.</li>
     </ul>
-    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/">Gathering</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/fsync/">FSYNC, no multiplicity detection</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/no-multiplicity/">No multiplicity detection, SSYNC</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/weak-robots/">Weak robots in the plane</a>.</p>
+    <p class="course-reading"><strong>Reading:</strong> Mobility Matters: <a href="https://debasishpattanayak.com/mobility-matters/problem/gathering/no-multiplicity/">Gathering without multiplicity detection</a>, <a href="https://debasishpattanayak.com/mobility-matters/problem/convergence/">Convergence</a>, <a href="https://debasishpattanayak.com/mobility-matters/overview/weak-robots/">Weak robots in the plane</a>.</p>
 </section>
 </div></div>
 <script>Reveal.initialize({ hash: true });</script>

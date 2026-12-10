@@ -48,15 +48,13 @@ def deck(lec):
     out = []
     needs_txt = ''
     if lec['needs']:
-        needs_txt = '<p class="course-title-meta">Builds on: ' + ', '.join(
-            f'{esc(next(l for l in LECTURES if l["assumption"][0] == a)["assumption"][1].split(":")[0])} (Lecture {assumption_lecture[a]})' for a in lec['needs']) + '</p>'
+        needs_txt = '<p class="course-title-meta">Builds on: ' + '; '.join(
+            f'{esc(next(l for l in LECTURES if l["assumption"][0] == a)["assumption"][1].split(":")[0])}, from Lecture {assumption_lecture[a]}' for a in lec['needs']) + '</p>'
     out.append(section('title', 'course-title-slide', '\n    '.join([
         f'<span class="course-kicker">CS 454/654 · Module {lec["module"]} · Lecture {n}</span>',
         f'<h1>{esc(lec["title"])}</h1>',
         f'<p class="course-title-meta">{esc(lec["sub"])}</p>',
-        f'<p class="course-assumption"><b>{KIND[kind]}:</b> {esc(alabel)}</p>',
         needs_txt,
-        ladder(lec['focus']),
         '<p class="course-outline-note">Outline. Each slide lists what the lecture will cover; the full slides will replace the outline.</p>'])))
     bh, bb = lec['bridge']
     out.append(section('bridge', 'course-bridge-slide', '\n    '.join([

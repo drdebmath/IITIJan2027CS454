@@ -213,8 +213,7 @@
       <nav aria-label="Sections">
         <a href="#about">About</a>
         <a href="#syllabus">Syllabus</a>
-        <a href="#map">Map</a>
-        <a href="#lectures">Lectures</a>
+        <a href="#map">Lectures</a>
         <a href="#schedule">Schedule</a>
         <a href="#books">Books</a>
         <a href="#simulators">Simulators</a>
@@ -238,8 +237,6 @@
 
     <section id="about">
       <h2>About</h2>
-      <p>The course covers the algorithmic foundations of distributed computing by mobile agents and swarm
-        robots: how synchrony, anonymity, visibility and faults decide what can be solved, and how to prove it.</p>
       <h3 class="sub">Objectives</h3>
       <ul class="list">
         <li>Introduce the algorithmic foundations of distributed computing by mobile agents and swarm robots.</li>
@@ -298,47 +295,24 @@
     </section>
 
     <section id="map">
-      <h2>Course map</h2>
-      <p>Each box is one lecture and the problem it asks. The line above a box says what changes on the way in.
-        Read each column from top to bottom, from easy to hard. Click a box to open the slides.</p>
+      <h2>Lectures</h2>
+      <p>Each box is one lecture and the problem it studies; click it to open the slides. The slides are outlines
+        for now. Each column runs from easy to hard, and the line above a box says what changes on the way in.</p>
+      <p>Lecture 1 starts with the easiest robots to reason about: all of them Look, Compute and Move together in
+        rounds (FSYNC). Lectures 2 and 3 remove synchrony in two steps, to SSYNC and then ASYNC. After that, each
+        lecture adds one assumption from the axes of Mobility Matters and first shows why the problem needs it.</p>
+      <p>Every lecture asks the same questions in order: can the problem be solved, how fast, with how much memory,
+        and with how many agents, moves or other resources.</p>
+      <p class="ladder" aria-label="The order of questions"><span>Solvability</span><i>→</i><span>Time</span><i>→</i><span>Memory</span><i>→</i><span>Other parameters</span></p>
       <div class="map" id="courseMap"></div>
       <details class="all-concepts" id="concepts">
         <summary>All concepts</summary>
-        <p style="margin:14px 0">Each concept links to the slide that introduces it. The first tag gives the
-          concept's level in the hierarchy; the tag "Assumption" marks a concept that introduces an assumption. Under
-          each concept is its lecture and the lecture's assumption. "Builds on" lists the concepts it needs. "Needs"
-          lists the assumptions from earlier lectures that it relies on.</p>
+        <p style="margin:14px 0">Each concept links to the slide that introduces it. "Builds on" lists the concepts it needs.</p>
         <input id="conceptSearch" class="search" type="search" placeholder="Search concepts, for example chirality or dispersion" aria-label="Search concepts" />
         <p class="count" id="conceptCount" aria-live="polite"></p>
         <div id="conceptTree"></div>
       </details>
     </section>
-
-    <section id="design">
-      <h2>How the course is built</h2>
-      <p>Each lecture studies one representative problem. Easy models come first. Lecture 1 starts with robots that
-        are simple to reason about: anonymous, silent, oblivious points that all Look, Compute and Move together in
-        rounds (FSYNC). Lectures 2 and 3 then remove synchrony in two steps, first to SSYNC and then to ASYNC. Each
-        step shows what breaks and which new idea repairs it.</p>
-      <p>From Lecture 4 on, each lecture adds or changes one assumption at a time, and first shows why the problem
-        needs it. The assumptions follow the axes of Mobility Matters: scheduler, multiplicity detection, memory and
-        lights, orientation, visibility, identifiers, communication, knowledge of the graph, faults and graph
-        dynamics.</p>
-      <p>Every lecture asks the same questions in the same order. Can the problem be solved at all? How fast? With
-        how much memory? With how many agents, moves or other resources? We call these levels solvability, time,
-        memory and other parameters. Early lectures in a module settle solvability; later lectures in the same model
-        move on to time, then memory, then other parameters.</p>
-      <p class="ladder" aria-label="The hierarchy of questions"><span>Solvability</span><i>→</i><span>Time</span><i>→</i><span>Memory</span><i>→</i><span>Other parameters</span></p>
-    </section>
-
-    <section id="lectures">
-      <h2>Lectures</h2>
-      <p class="notice" style="margin-bottom:18px">These decks are outlines. Each slide lists what the lecture will
-        cover; the full slides will replace them.</p>
-      <div id="lectureList"></div>
-    </section>
-
-
 
     <section id="schedule">
       <h2>Schedule and grading</h2>
@@ -375,8 +349,7 @@
 
     <section id="simulators">
       <h2>Simulators</h2>
-      <p style="margin-bottom:16px">Live runs from the browser simulators, one per topic in the syllabus. Pick a scene;
-        open it in full to change the parameters.</p>
+      <p style="margin-bottom:16px">Pick a scene, or open it in full to change the parameters.</p>
       <div class="player">
         <div class="tabs" role="tablist" aria-label="Simulator scenes" id="simTabs"></div>
         <div class="frame"><iframe id="simFrame" title="Simulator" loading="lazy" allow="fullscreen"></iframe></div>
@@ -385,13 +358,6 @@
             <div class="meta" id="simDesc"></div></div>
           <a id="simOpen" class="open" target="_blank" rel="noopener">Open full simulator ↗</a>
         </div>
-      </div>
-      <div class="sims" style="margin-top:16px">
-        <a href="https://debasishpattanayak.com/LCMmodel/">LCM robots</a>
-        <a href="https://debasishpattanayak.com/CCMModel/">Agents on graphs</a>
-        <a href="https://debasishpattanayak.com/BlackHoleSearch/">Black hole search</a>
-        <a href="https://debasishpattanayak.com/SILBOT/">Programmable matter</a>
-        <a href="https://debasishpattanayak.com/MobileAutomata/">Mobile automata</a>
       </div>
     </section>
     <script>
@@ -479,26 +445,6 @@
       const details = document.getElementById("concepts");
       const openDetails = () => { if (/^#concept/.test(location.hash) && details) { details.open = true; const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); } };
       window.addEventListener("hashchange", openDetails);
-
-      const list = document.getElementById("lectureList");
-      data.modules.forEach((m) => {
-        const group = el("div", "group");
-        group.appendChild(el("h3", "sub", "Module " + m.id + " · " + m.title));
-        data.lectures.filter((l) => l.module === m.id).forEach((l) => {
-          const row = el("div", "lec");
-          row.appendChild(el("span", "mono", pad(l.id)));
-          const head = el("div");
-          const a = el("a", "title", l.title); a.href = l.file;
-          head.append(a, el("span", "tag", "Outline"));
-          row.appendChild(head);
-          const meta = el("div", "meta");
-          const b = el("b", "", kind[l.assumption.kind] + ": ");
-          meta.append(b, document.createTextNode(l.assumption.label + ". Focus: " + l.focus.map((f) => level[f].toLowerCase()).join(", ") + "."));
-          row.appendChild(meta);
-          group.appendChild(row);
-        });
-        list.appendChild(group);
-      });
 
       const all = tree.flatMap((m) => m.concepts);
       const byId = Object.fromEntries(all.map((c) => [c.id, c]));
